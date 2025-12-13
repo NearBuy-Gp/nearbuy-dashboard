@@ -1,5 +1,5 @@
 import React, { createContext, ReactNode, useState, useCallback, useContext } from "react";
-import ErrorOverlay from "../../presentation/components/ErrorOverlay"; 
+import ErrorOverlay from "../../presentation/components/global/ErrorOverlay"; 
 
 
 interface ErrorContextType {

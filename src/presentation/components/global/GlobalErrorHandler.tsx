@@ -1,6 +1,6 @@
 import React from "react";
-import { useError } from "../../application/context/ErrorContext";
-import ErrorOverlay from "../components/ErrorOverlay";
+import { useError } from "../../../application/context/ErrorContext";
+import ErrorOverlay from "../global/ErrorOverlay";
 
 const GlobalErrorHandler: React.FC = () => {
   const { errorMessage, hideError, retryAction } = useError();
