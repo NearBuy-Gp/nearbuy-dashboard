@@ -1,14 +1,17 @@
 import React from 'react';
-import Button from '@mui/material/Button';        
+import Button from '@mui/material/Button';
 import AlarmIcon from '@mui/icons-material/Alarm';
+import { ErrorProvider } from './application/context/ErrorContext'; 
+import Test from "./presentation/components/Test";
+
 
 function App() {
   return (
-    <div style={{ padding: '20px' }}>
-      <Button variant="contained" color="primary" startIcon={<AlarmIcon />}>
-        Hello MUI
-      </Button>
-    </div>
+    <ErrorProvider>
+      <div style={{ padding: '20px' }}>
+        <Test/>
+      </div>
+    </ErrorProvider>
   );
 }
 
