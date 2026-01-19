@@ -1,24 +1,22 @@
-import React from 'react';
-import Button from '@mui/material/Button';
-import AlarmIcon from '@mui/icons-material/Alarm';
-import { ErrorProvider } from './application/context/ErrorContext'; 
-import Test from "./presentation/components/global/Test";
-import GlobalInterceptorHandler  from "./presentation/components/GlobalInterceptorHandler";
-import { axiosClient } from "./infrastructure/network/axiosClient";
+import { Routes, Route } from "react-router-dom";
+import AuthPage from "./pages/AuthPage";
+import CreateStorePage from "./pages/store/CreateStorePage";
+import { ErrorProvider } from "./context/ErrorContext";
+import GlobalInterceptorHandler from "./config/GlobalInterceptorHandler";
+import { CssBaseline } from "@mui/material";
 
 function App() {
-
-
   return (
     <ErrorProvider>
-      {/* Setup interceptor once */}
       <GlobalInterceptorHandler />
-      <div style={{ padding: "2rem" }}>
-      
-      </div>
+      <CssBaseline />
+
+      <Routes>
+        <Route path="/" element={<AuthPage />} />
+        <Route path="/create-store" element={<CreateStorePage />} />
+      </Routes>
     </ErrorProvider>
   );
 }
+
 export default App;
-
-

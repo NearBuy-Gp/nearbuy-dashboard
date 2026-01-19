@@ -5,13 +5,11 @@ import {
   IconButton,
   Typography,
   Box,
-  Button,
   Slide,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
 import { TransitionProps } from "@mui/material/transitions";
-
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & { children: React.ReactElement },
@@ -23,17 +21,15 @@ const Transition = React.forwardRef(function Transition(
 interface ErrorOverlayProps {
   message: string;
   onClose: () => void;
-  onRetry?: () => void; 
 }
 
 const ErrorOverlay: React.FC<ErrorOverlayProps> = ({
   message,
   onClose,
-  onRetry,
 }) => {
   return (
     <Dialog
-      open={true} 
+      open={true}
       onClose={onClose}
       fullWidth
       maxWidth="sm"
@@ -49,7 +45,7 @@ const ErrorOverlay: React.FC<ErrorOverlayProps> = ({
       }}
       BackdropProps={{
         sx: {
-          backgroundColor: "rgba(0, 0, 0, 0.7)", 
+          backgroundColor: "rgba(0, 0, 0, 0.7)",
         },
       }}
     >
@@ -76,17 +72,6 @@ const ErrorOverlay: React.FC<ErrorOverlayProps> = ({
         <Typography variant="h5" sx={{ color: "white", mb: 1 }}>
           {message}
         </Typography>
-
-        {onRetry && (
-          <Button
-            variant="contained"
-            color="error"
-            onClick={onRetry}
-            sx={{ mt: 2 }}
-          >
-            Retry
-          </Button>
-        )}
       </DialogContent>
     </Dialog>
   );

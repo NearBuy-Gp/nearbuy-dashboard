@@ -1,11 +1,9 @@
 import React, { createContext, ReactNode, useState, useCallback, useContext } from "react";
-import ErrorOverlay from "../../presentation/components/global/ErrorOverlay"; 
-
+import ErrorOverlay from "../components/global/ErrorOverlay"; 
 
 interface ErrorContextType {
   errorMessage: string | null;
-  retryAction?: () => void;
-  showError: (message: string, retryAction?: () => void) => void;
+  showError: (message: string) => void;
   hideError: () => void;
 }
 
@@ -15,27 +13,23 @@ const ErrorContext = createContext<ErrorContextType | undefined>(undefined);
 // Provider
 export const ErrorProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [retryAction, setRetryAction] = useState<(() => void) | undefined>(undefined);
 
-  const showError = useCallback((message: string, retry?: () => void) => {
+  const showError = useCallback((message: string) => {
     setErrorMessage(message);
-    setRetryAction(() => retry);
   }, []);
 
   const hideError = useCallback(() => {
     setErrorMessage(null);
-    setRetryAction(undefined);
   }, []);
 
   return (
-    <ErrorContext.Provider value={{ errorMessage, retryAction, showError, hideError }}>
+    <ErrorContext.Provider value={{ errorMessage, showError, hideError }}>
       {children}
-      {/* Global Error Overlay */}
+
       {errorMessage && (
         <ErrorOverlay
           message={errorMessage}
           onClose={hideError}
-          onRetry={retryAction}
         />
       )}
     </ErrorContext.Provider>
