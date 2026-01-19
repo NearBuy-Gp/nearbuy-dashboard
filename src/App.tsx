@@ -1,14 +1,21 @@
-import React from 'react';
-import Button from '@mui/material/Button';        
-import AlarmIcon from '@mui/icons-material/Alarm';
+import { Routes, Route } from "react-router-dom";
+import AuthPage from "./pages/AuthPage";
+import CreateStorePage from "./pages/store/CreateStorePage";
+import { ErrorProvider } from "./context/ErrorContext";
+import GlobalInterceptorHandler from "./config/GlobalInterceptorHandler";
+import { CssBaseline } from "@mui/material";
 
 function App() {
   return (
-    <div style={{ padding: '20px' }}>
-      <Button variant="contained" color="primary" startIcon={<AlarmIcon />}>
-        Hello MUI
-      </Button>
-    </div>
+    <ErrorProvider>
+      <GlobalInterceptorHandler />
+      <CssBaseline />
+
+      <Routes>
+        <Route path="/" element={<AuthPage />} />
+        <Route path="/create-store" element={<CreateStorePage />} />
+      </Routes>
+    </ErrorProvider>
   );
 }
 
