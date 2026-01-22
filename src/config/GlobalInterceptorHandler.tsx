@@ -3,7 +3,7 @@ import { setupInterceptors } from "./interceptor";
 
 const GlobalInterceptorHandler = () => {
   useEffect(() => {
-    setupInterceptors(); 
+    setupInterceptors();
   }, []);
 
   return null;

@@ -13,7 +13,7 @@ import { TransitionProps } from "@mui/material/transitions";
 
 const Transition = React.forwardRef(function Transition(
   props: TransitionProps & { children: React.ReactElement },
-  ref: React.Ref<unknown>
+  ref: React.Ref<unknown>,
 ) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
@@ -23,10 +23,7 @@ interface ErrorOverlayProps {
   onClose: () => void;
 }
 
-const ErrorOverlay: React.FC<ErrorOverlayProps> = ({
-  message,
-  onClose,
-}) => {
+const ErrorOverlay: React.FC<ErrorOverlayProps> = ({ message, onClose }) => {
   return (
     <Dialog
       open={true}

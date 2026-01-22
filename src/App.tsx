@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 import AuthPage from "./pages/AuthPage";
-import CreateStorePage from "./pages/store/CreateStorePage";
+import CreateStorePage from "./pages/CreateBusinessPage";
 import { ErrorProvider } from "./context/ErrorContext";
 import GlobalInterceptorHandler from "./config/GlobalInterceptorHandler";
 import { CssBaseline } from "@mui/material";

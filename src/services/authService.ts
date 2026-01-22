@@ -6,15 +6,11 @@ export const register = async (data: {
   password: string;
   role: string;
 }) => {
- const res = await axiosClient.post("/api/auth/register", data);
+  const res = await axiosClient.post("/api/auth/register", data);
   return res.data;
 };
 
-export const login = async (data: {
-  email: string;
-  password: string;
-}) => {
+export const login = async (data: { email: string; password: string }) => {
   const response = await axiosClient.post("/api/auth/signin", data);
   return response.data;
 };
-
