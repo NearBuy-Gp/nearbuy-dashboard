@@ -1,63 +1,137 @@
 import { createContext, useContext, useState, ReactNode } from "react";
 
-/* ========= Types ========= */
+/* ========= Shared Types ========= */
+
+export type SocialPlatform =
+  | "instagram"
+  | "facebook"
+  | "twitter"
+  | "linkedin";
+
+export type SocialItem = {
+  platform: SocialPlatform;
+  url: string;
+};
+
+/* ========= Step 1 – Business Info ========= */
 
 export type BusinessInfo = {
   name: string;
   logo: File | null;
   categoryId: string;
   subCategoryId: string;
-  targetAudience: string[];
-  mainItems: string[];
+  audience: string[];
+  items: string[];
   description: string;
   tags: string[];
+  socials: SocialItem[];
+  contact: {
+    phone: string;
+    whatsapp: string;
+    email: string;
+  };
 };
 
-export type LocationInfo = {
+/* ========= Step 2 – Location ========= */
+
+export type Branch = {
+  id: number;
   address: string;
   lat: number | null;
   lng: number | null;
+  isMain: boolean;
 };
 
-export type ContactInfo = {
-  phone: string;
-  whatsapp: string;
-  email: string;
+export type LocationInfo = {
+  branches: Branch[];
 };
+
+/* ========= Step 3 – Operations ========= */
+
+export type TimeSlot = {
+  from: string;
+  to: string;
+};
+
+export type DaySchedule = {
+  enabled: boolean;
+  is24h: boolean;
+  slots: TimeSlot[];
+};
+
+export type OperationsInfo = {
+  hours: {
+    monday: DaySchedule;
+    tuesday: DaySchedule;
+    wednesday: DaySchedule;
+    thursday: DaySchedule;
+    friday: DaySchedule;
+    saturday: DaySchedule;
+    sunday: DaySchedule;
+  };
+  facilities: string[]; // IDs from backend
+};
+
+/* ========= Context Type ========= */
 
 type BusinessOnboardingContextType = {
   businessInfo: BusinessInfo;
   location: LocationInfo;
-  contact: ContactInfo;
+  operations: OperationsInfo;
 
   setBusinessInfo: (data: Partial<BusinessInfo>) => void;
-  setLocation: (data: Partial<LocationInfo>) => void;
-  setContact: (data: Partial<ContactInfo>) => void;
+  setLocation: (data: LocationInfo) => void;
+  setOperations: (data: Partial<OperationsInfo>) => void;
 };
 
-/* ========= Default Values ========= */
+/* ========= Defaults ========= */
 
 const defaultBusinessInfo: BusinessInfo = {
   name: "",
   logo: null,
   categoryId: "",
   subCategoryId: "",
-  targetAudience: [],
-  mainItems: [],
+  audience: [],
+  items: [],
   description: "",
   tags: [],
+  socials: [],
+  contact: {
+    phone: "",
+    whatsapp: "",
+    email: "",
+  },
 };
 
 const defaultLocation: LocationInfo = {
-  address: "",
-  lat: null,
-  lng: null,
+  branches: [
+    {
+      id: 1,
+      address: "",
+      lat: null,
+      lng: null,
+      isMain: true,
+    },
+  ],
 };
 
-const defaultContact: ContactInfo = {
-  phone: "",
-  whatsapp: "",
-  email: "",
+const emptyDay: DaySchedule = {
+  enabled: true,
+  is24h: false,
+  slots: [{ from: "09:00", to: "17:00" }],
+};
+
+const defaultOperations: OperationsInfo = {
+  hours: {
+    monday: { ...emptyDay },
+    tuesday: { ...emptyDay },
+    wednesday: { ...emptyDay },
+    thursday: { ...emptyDay },
+    friday: { ...emptyDay },
+    saturday: { ...emptyDay },
+    sunday: { ...emptyDay },
+  },
+  facilities: [],
 };
 
 /* ========= Context ========= */
@@ -78,21 +152,21 @@ export const BusinessOnboardingProvider = ({
   const [location, setLocationState] =
     useState<LocationInfo>(defaultLocation);
 
-  const [contact, setContactState] =
-    useState<ContactInfo>(defaultContact);
+  const [operations, setOperationsState] =
+    useState<OperationsInfo>(defaultOperations);
 
-  /* ===== Update helpers ===== */
+  /* ===== setters ===== */
 
   const setBusinessInfo = (data: Partial<BusinessInfo>) => {
     setBusinessInfoState((prev) => ({ ...prev, ...data }));
   };
 
-  const setLocation = (data: Partial<LocationInfo>) => {
-    setLocationState((prev) => ({ ...prev, ...data }));
+  const setLocation = (data: LocationInfo) => {
+    setLocationState(data);
   };
 
-  const setContact = (data: Partial<ContactInfo>) => {
-    setContactState((prev) => ({ ...prev, ...data }));
+  const setOperations = (data: Partial<OperationsInfo>) => {
+    setOperationsState((prev) => ({ ...prev, ...data }));
   };
 
   return (
@@ -100,10 +174,10 @@ export const BusinessOnboardingProvider = ({
       value={{
         businessInfo,
         location,
-        contact,
+        operations,
         setBusinessInfo,
         setLocation,
-        setContact,
+        setOperations,
       }}
     >
       {children}

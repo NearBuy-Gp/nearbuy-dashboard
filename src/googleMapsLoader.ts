@@ -1,0 +1,4 @@
+export const GOOGLE_MAP_LIBRARIES: (
+  | "places"
+  | "marker"
+)[] = ["places", "marker"];
