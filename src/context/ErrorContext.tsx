@@ -1,5 +1,11 @@
-import React, { createContext, ReactNode, useState, useCallback, useContext } from "react";
-import ErrorOverlay from "../components/global/ErrorOverlay"; 
+import React, {
+  createContext,
+  ReactNode,
+  useState,
+  useCallback,
+  useContext,
+} from "react";
+import ErrorOverlay from "../components/global/ErrorOverlay";
 
 interface ErrorContextType {
   errorMessage: string | null;
@@ -11,7 +17,9 @@ interface ErrorContextType {
 const ErrorContext = createContext<ErrorContextType | undefined>(undefined);
 
 // Provider
-export const ErrorProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const ErrorProvider: React.FC<{ children: ReactNode }> = ({
+  children,
+}) => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const showError = useCallback((message: string) => {
@@ -27,10 +35,7 @@ export const ErrorProvider: React.FC<{ children: ReactNode }> = ({ children }) =
       {children}
 
       {errorMessage && (
-        <ErrorOverlay
-          message={errorMessage}
-          onClose={hideError}
-        />
+        <ErrorOverlay message={errorMessage} onClose={hideError} />
       )}
     </ErrorContext.Provider>
   );

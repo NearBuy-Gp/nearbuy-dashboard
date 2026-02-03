@@ -15,3 +15,16 @@ axiosClient.interceptors.request.use((config) => {
   }
   return config;
 });
+
+axiosClient.interceptors.response.use(
+  (response) => {
+    console.log(" RESPONSE:", response);
+    return response;
+  },
+  (error) => {
+    console.error(" ERROR STATUS:", error.response?.status);
+    console.error(" ERROR DATA:", error.response?.data);
+    return Promise.reject(error);
+  }
+);
+

@@ -12,6 +12,6 @@ export const setupInterceptors = () => {
     (response) => response,
     (error: AxiosError<any>) => {
       return Promise.reject(error);
-    }
+    },
   );
 };

@@ -20,9 +20,8 @@ interface LoginProps {
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const Login: React.FC<LoginProps> = ({ switchToSignup }) => {
-   const { showError } = useError();
- 
- 
+  const { showError } = useError();
+
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -69,22 +68,20 @@ const Login: React.FC<LoginProps> = ({ switchToSignup }) => {
       const response = await login({ email, password });
 
       localStorage.setItem("token", response.accessToken);
+      console.log(response.accessToken);
 
-      navigate("/dashboard");
-
+      navigate("/dashboard/analytics");
     } catch (error: any) {
       const backendMessage = error?.response?.data?.message;
       if (
         typeof backendMessage === "string" &&
-       (backendMessage.toLowerCase().includes("email") ||
-       backendMessage.toLowerCase().includes("password")||
-       backendMessage.toLowerCase().includes("user")
-       )
-       ){
+        (backendMessage.toLowerCase().includes("email") ||
+          backendMessage.toLowerCase().includes("password") ||
+          backendMessage.toLowerCase().includes("user"))
+      ) {
         setGeneralError("Invalid email or password. Please try again.");
-      }
-      else {
-       showError("Something went wrong. Please try again.");
+      } else {
+        showError("Something went wrong. Please try again.");
       }
     } finally {
       setLoading(false);

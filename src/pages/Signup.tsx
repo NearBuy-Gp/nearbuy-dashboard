@@ -26,8 +26,7 @@ const validatePassword = (password: string) => {
     return "Password must be at least 8 characters";
   if (!hasUpper.test(password))
     return "Password must contain an uppercase letter";
-  if (!hasNumber.test(password))
-    return "Password must contain a number";
+  if (!hasNumber.test(password)) return "Password must contain a number";
 
   return null;
 };
@@ -70,7 +69,7 @@ const Signup: React.FC<SignupProps> = ({ switchToSignin }) => {
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
-      return; 
+      return;
     }
 
     setErrors({});
@@ -78,10 +77,10 @@ const Signup: React.FC<SignupProps> = ({ switchToSignin }) => {
     try {
       setLoading(true);
 
-        const response = await register({ email, password, role: "user" });
-        localStorage.setItem("token", response.accessToken);
+      const response = await register({ email, password, role: "owner" });
+      localStorage.setItem("token", response.accessToken);
 
-        //console.log("Token from backend:", response.accessToken);
+      //console.log("Token from backend:", response.accessToken);
 
       navigate("/create-store");
     } catch (error: any) {
@@ -96,7 +95,7 @@ const Signup: React.FC<SignupProps> = ({ switchToSignin }) => {
       // Case 2: backend returns array of messages
       if (Array.isArray(backendMessage)) {
         const emailError = backendMessage.find((msg: string) =>
-          msg.toLowerCase().includes("email")
+          msg.toLowerCase().includes("email"),
         );
         if (emailError) {
           setErrors({ email: emailError });
