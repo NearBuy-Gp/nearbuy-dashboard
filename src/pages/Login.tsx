@@ -68,8 +68,9 @@ const Login: React.FC<LoginProps> = ({ switchToSignup }) => {
       const response = await login({ email, password });
 
       localStorage.setItem("token", response.accessToken);
+      console.log(response.accessToken);
 
-      navigate("/dashboard");
+      navigate("/dashboard/analytics");
     } catch (error: any) {
       const backendMessage = error?.response?.data?.message;
       if (

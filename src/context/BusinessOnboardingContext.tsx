@@ -1,183 +1,113 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, useContext, useState } from "react";
+import{BusinessCategory , WorkingDay , MainItem ,TargetAudience} from "../types/business"
+/* ========= TYPES ========= */
 
-/* ========= Shared Types ========= */
 
-export type SocialPlatform =
-  | "instagram"
-  | "facebook"
-  | "twitter"
-  | "linkedin";
-
-export type SocialItem = {
-  platform: SocialPlatform;
-  url: string;
-};
-
-/* ========= Step 1 – Business Info ========= */
-
-export type BusinessInfo = {
-  name: string;
-  logo: File | null;
-  categoryId: string;
-  subCategoryId: string;
-  audience: string[];
-  items: string[];
-  description: string;
-  tags: string[];
-  socials: SocialItem[];
-  contact: {
-    phone: string;
-    whatsapp: string;
-    email: string;
-  };
-};
-
-/* ========= Step 2 – Location ========= */
-
-export type Branch = {
-  id: number;
-  address: string;
-  lat: number | null;
-  lng: number | null;
-  isMain: boolean;
-};
-
-export type LocationInfo = {
-  branches: Branch[];
-};
-
-/* ========= Step 3 – Operations ========= */
-
-export type TimeSlot = {
+export interface WorkingHour {
+  day: WorkingDay;
   from: string;
   to: string;
-};
+  isClosed: boolean;
+}
 
-export type DaySchedule = {
-  enabled: boolean;
-  is24h: boolean;
-  slots: TimeSlot[];
-};
+export interface SocialLinks {
+  facebook?: string;
+  instagram?: string;
+  tiktok?: string;
+  twitter?: string;
+  linkedIn?: string;
+}
 
-export type OperationsInfo = {
-  hours: {
-    monday: DaySchedule;
-    tuesday: DaySchedule;
-    wednesday: DaySchedule;
-    thursday: DaySchedule;
-    friday: DaySchedule;
-    saturday: DaySchedule;
-    sunday: DaySchedule;
+export interface BusinessOnboardingData {
+  /* ===== STEP 1 ===== */
+  name: string;
+  description: string;
+  tags: string[];
+  category: BusinessCategory | null;
+  type: string; // subCategory = type
+  phone?: string;
+  email?: string;
+  website?: string;
+  whatsappNumber?: string;
+  social: SocialLinks;
+  mainItems:  MainItem[];
+  mainItemsOthers: string[];
+  targetAudience: TargetAudience[];
+  targetAudienceOther: string[];
+  images: File[]; // logo only for now (array)
+
+  /* ===== STEP 2 ===== */
+  address: string;
+  location: {
+    coordinates: [number, number]; // [lng, lat]
   };
-  facilities: string[]; // IDs from backend
-};
 
-/* ========= Context Type ========= */
+  /* ===== STEP 3 ===== */
+  workingHours: WorkingHour[];
+  facilities: string[];
+}
 
-type BusinessOnboardingContextType = {
-  businessInfo: BusinessInfo;
-  location: LocationInfo;
-  operations: OperationsInfo;
+/* ========= INITIAL STATE ========= */
 
-  setBusinessInfo: (data: Partial<BusinessInfo>) => void;
-  setLocation: (data: LocationInfo) => void;
-  setOperations: (data: Partial<OperationsInfo>) => void;
-};
-
-/* ========= Defaults ========= */
-
-const defaultBusinessInfo: BusinessInfo = {
+const initialData: BusinessOnboardingData = {
+  // Step 1
   name: "",
-  logo: null,
-  categoryId: "",
-  subCategoryId: "",
-  audience: [],
-  items: [],
   description: "",
   tags: [],
-  socials: [],
-  contact: {
-    phone: "",
-    whatsapp: "",
-    email: "",
+  category: null,
+  type: "",
+  phone: "",
+  email: "",
+  website: "",
+  whatsappNumber: "",
+  social: {},
+  mainItems: [] as MainItem[],
+  mainItemsOthers: [],
+  targetAudience: [] as TargetAudience[],
+  targetAudienceOther: [],
+  images: [],
+
+  // Step 2
+  address: "",
+  location: {
+    coordinates: [0, 0],
   },
-};
 
-const defaultLocation: LocationInfo = {
-  branches: [
-    {
-      id: 1,
-      address: "",
-      lat: null,
-      lng: null,
-      isMain: true,
-    },
-  ],
-};
-
-const emptyDay: DaySchedule = {
-  enabled: true,
-  is24h: false,
-  slots: [{ from: "09:00", to: "17:00" }],
-};
-
-const defaultOperations: OperationsInfo = {
-  hours: {
-    monday: { ...emptyDay },
-    tuesday: { ...emptyDay },
-    wednesday: { ...emptyDay },
-    thursday: { ...emptyDay },
-    friday: { ...emptyDay },
-    saturday: { ...emptyDay },
-    sunday: { ...emptyDay },
-  },
+  // Step 3
+  workingHours: [],
   facilities: [],
 };
 
-/* ========= Context ========= */
+/* ========= CONTEXT ========= */
+
+interface BusinessOnboardingContextValue {
+  data: BusinessOnboardingData;
+  setData: React.Dispatch<React.SetStateAction<BusinessOnboardingData>>;
+  resetData: () => void;
+}
 
 const BusinessOnboardingContext =
-  createContext<BusinessOnboardingContextType | null>(null);
+  createContext<BusinessOnboardingContextValue | null>(null);
 
-/* ========= Provider ========= */
+/* ========= PROVIDER ========= */
 
 export const BusinessOnboardingProvider = ({
   children,
 }: {
-  children: ReactNode;
+  children: React.ReactNode;
 }) => {
-  const [businessInfo, setBusinessInfoState] =
-    useState<BusinessInfo>(defaultBusinessInfo);
+  const [data, setData] = useState<BusinessOnboardingData>(initialData);
 
-  const [location, setLocationState] =
-    useState<LocationInfo>(defaultLocation);
-
-  const [operations, setOperationsState] =
-    useState<OperationsInfo>(defaultOperations);
-
-  /* ===== setters ===== */
-
-  const setBusinessInfo = (data: Partial<BusinessInfo>) => {
-    setBusinessInfoState((prev) => ({ ...prev, ...data }));
-  };
-
-  const setLocation = (data: LocationInfo) => {
-    setLocationState(data);
-  };
-
-  const setOperations = (data: Partial<OperationsInfo>) => {
-    setOperationsState((prev) => ({ ...prev, ...data }));
+  const resetData = () => {
+    setData(initialData);
   };
 
   return (
     <BusinessOnboardingContext.Provider
       value={{
-        businessInfo,
-        location,
-        operations,
-        setBusinessInfo,
-        setLocation,
-        setOperations,
+        data,
+        setData,
+        resetData,
       }}
     >
       {children}
@@ -185,13 +115,13 @@ export const BusinessOnboardingProvider = ({
   );
 };
 
-/* ========= Hook ========= */
+/* ========= HOOK ========= */
 
 export const useBusinessOnboarding = () => {
   const context = useContext(BusinessOnboardingContext);
   if (!context) {
     throw new Error(
-      "useBusinessOnboarding must be used inside BusinessOnboardingProvider"
+      "useBusinessOnboarding must be used within BusinessOnboardingProvider",
     );
   }
   return context;

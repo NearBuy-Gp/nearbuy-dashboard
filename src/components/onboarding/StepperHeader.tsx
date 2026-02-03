@@ -40,8 +40,7 @@ export default function StepperHeader() {
   const progress = Math.round((activeStep / totalSteps) * 100);
 
   return (
-    <Paper variant="outlined" sx={{ p: 4, mb: 3 ,borderRadius: 2 }}>
-
+    <Paper variant="outlined" sx={{ p: 4, mb: 3, borderRadius: 2 }}>
       {/* ====== Progress Text ====== */}
       <Typography fontWeight={600}>{progress}% Complete</Typography>
       <Typography variant="caption">
@@ -76,10 +75,10 @@ export default function StepperHeader() {
               onClick={() => goToStep(step.id as any)}
               sx={{
                 p: 2,
-                height : 98,
+                height: 98,
                 textAlign: "center",
                 borderRadius: 2,
-                borderColor :"#F9FAFB",
+                borderColor: "#F9FAFB",
                 border: "0.25px solid rgba(0,0,0,0.08)",
                 cursor: step.id <= activeStep ? "pointer" : "not-allowed",
                 bgcolor: isActive ? "black" : "#F9FAFB",
@@ -91,7 +90,12 @@ export default function StepperHeader() {
                 {isCompleted ? <CheckCircleIcon color="success" /> : step.icon}
               </Box>
               <Typography fontSize={12}>{step.title}</Typography>
-              <Typography fontSize={8} sx={{color: isActive ? "rgba(240, 239, 239, 0.91)" : "#767676",}}>
+              <Typography
+                fontSize={8}
+                sx={{
+                  color: isActive ? "rgba(240, 239, 239, 0.91)" : "#767676",
+                }}
+              >
                 {step.subtitle}
               </Typography>
             </Box>

@@ -10,8 +10,7 @@ interface StepperContextType {
   completeStep: (step: StepKey) => void;
 }
 
-const BusinessStepperContext =
-  createContext<StepperContextType | null>(null);
+const BusinessStepperContext = createContext<StepperContextType | null>(null);
 
 export const BusinessStepperProvider = ({
   children,
@@ -47,7 +46,7 @@ export const useBusinessStepper = () => {
   const ctx = useContext(BusinessStepperContext);
   if (!ctx) {
     throw new Error(
-      "useBusinessStepper must be used inside BusinessStepperProvider"
+      "useBusinessStepper must be used inside BusinessStepperProvider",
     );
   }
   return ctx;

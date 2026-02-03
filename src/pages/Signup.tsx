@@ -77,7 +77,7 @@ const Signup: React.FC<SignupProps> = ({ switchToSignin }) => {
     try {
       setLoading(true);
 
-      const response = await register({ email, password, role: "user" });
+      const response = await register({ email, password, role: "owner" });
       localStorage.setItem("token", response.accessToken);
 
       //console.log("Token from backend:", response.accessToken);

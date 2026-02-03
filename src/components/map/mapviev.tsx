@@ -4,7 +4,6 @@ import { GoogleMap, Marker, useJsApiLoader } from "@react-google-maps/api";
 import { GOOGLE_MAP_LIBRARIES } from "../../googleMapsLoader";
 import { getAddressFromLatLng } from "../../utils/geocode";
 
-
 /* ========= Types ========= */
 
 type GoogleMapPickerProps = {
@@ -23,8 +22,6 @@ const containerStyle = {
   width: "100%",
   height: "300px",
 };
-
-
 
 /* ========= Component ========= */
 
@@ -49,7 +46,7 @@ export default function GoogleMapPicker({
         address,
       });
     },
-    [onSelectLocation]
+    [onSelectLocation],
   );
 
   if (!isLoaded) {

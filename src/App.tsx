@@ -1,20 +1,18 @@
-import { Routes, Route } from "react-router-dom";
-import AuthPage from "./pages/AuthPage";
-import CreateStorePage from "./pages/CreateBusinessPage";
 import { ErrorProvider } from "./context/ErrorContext";
 import GlobalInterceptorHandler from "./config/GlobalInterceptorHandler";
 import { CssBaseline } from "@mui/material";
+import AppRoutes from "./routes/AppRoutes";
+import { BusinessOnboardingProvider } from "../src/context/BusinessOnboardingContext";
 
 function App() {
   return (
     <ErrorProvider>
       <GlobalInterceptorHandler />
       <CssBaseline />
+         <BusinessOnboardingProvider>
+        <AppRoutes />
+      </BusinessOnboardingProvider>
 
-      <Routes>
-        <Route path="/" element={<AuthPage />} />
-        <Route path="/create-store" element={<CreateStorePage />} />
-      </Routes>
     </ErrorProvider>
   );
 }

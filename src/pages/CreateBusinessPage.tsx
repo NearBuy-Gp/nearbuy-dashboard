@@ -44,10 +44,7 @@ function CreateBusinessContent() {
             <Typography variant="h5" fontWeight={700} sx={{ color: "#fff" }}>
               NearBuy Business Setup
             </Typography>
-            <Typography
-              variant="body2"
-              sx={{ color: "rgba(255,255,255,0.8)" }}
-            >
+            <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.8)" }}>
               Complete your profile in 3 guided steps
             </Typography>
           </Box>
@@ -70,9 +67,7 @@ function CreateBusinessContent() {
 export default function CreateBusinessPage() {
   return (
     <BusinessStepperProvider>
-      <BusinessOnboardingProvider>
         <CreateBusinessContent />
-      </BusinessOnboardingProvider>
     </BusinessStepperProvider>
   );
 }

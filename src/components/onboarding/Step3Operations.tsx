@@ -1,22 +1,26 @@
-import { useState } from "react";
-
 import {
   Box,
   Typography,
   Switch,
-  Button,
-  Divider,
   Checkbox,
   FormControlLabel,
   Select,
   MenuItem,
-  Grid
+  Divider,
+  Button,
 } from "@mui/material";
 import { useBusinessOnboarding } from "../../context/BusinessOnboardingContext";
+import{ WorkingDay} from "../../types/business"
+import {WorkingHour} from "../../context/BusinessOnboardingContext"
+import { businessService } from "../../services/businessService";
+import {useBusinessStepper} from "../../context/BusinessStepperContext"
+import { useNavigate } from "react-router-dom";
+
+
 
 /* ================= Helpers ================= */
 
-const DAYS = [
+const DAYS: WorkingDay[] = [
   "monday",
   "tuesday",
   "wednesday",
@@ -24,119 +28,114 @@ const DAYS = [
   "friday",
   "saturday",
   "sunday",
-] as const;
-
-const facilitiesMock = [
-  { id: "wifi", name: "Wi-Fi" },
-  { id: "parking", name: "Parking" },
-  { id: "delivery", name: "Delivery" },
-  { id: "outdoor", name: "Outdoor Seating" },
-  { id: "kids", name: "Kids Area" },
 ];
 
-
-type DayKey = typeof DAYS[number];
+const facilitiesMock = [
+  { id: "home_delivery", name: "Home Delivery" },
+];
 
 const generateTimeOptions = () => {
   const times: string[] = [];
-
   for (let h = 0; h < 24; h++) {
     for (let m = 0; m < 60; m += 30) {
-      const hour = h.toString().padStart(2, "0");
-      const minute = m.toString().padStart(2, "0");
-      times.push(`${hour}:${minute}`);
+      times.push(
+        `${h.toString().padStart(2, "0")}:${m
+          .toString()
+          .padStart(2, "0")}`,
+      );
     }
   }
-
   return times;
 };
 
 const TIME_OPTIONS = generateTimeOptions();
 
+const getDayData = (
+  day: WorkingDay,
+  workingHours: WorkingHour[],
+) =>
+  workingHours.find((d) => d.day === day);
+
 /* ================= Component ================= */
 
 export default function Step3Operations() {
-  const { operations, setOperations } = useBusinessOnboarding();
 
-  const [facilities, setFacilities] = useState<string[]>([]); //mockk
+  const navigate = useNavigate();
+  
+  const { data, setData } = useBusinessOnboarding();
+    const { goToStep } = useBusinessStepper();
 
+  const { workingHours, facilities } = data;
 
   /* ================= Handlers ================= */
 
-  const toggleDay = (day: DayKey) => {
-    setOperations({
-      hours: {
-        ...operations.hours,
-        [day]: {
-          ...operations.hours[day],
-          enabled: !operations.hours[day].enabled,
-        },
-      },
+  const toggleDay = (day: WorkingDay) => {
+    setData((prev) => {
+      const existing = getDayData(day, prev.workingHours);
+
+      const updatedDay: WorkingHour = existing
+        ? { ...existing, isClosed: !existing.isClosed }
+        : { day, from: "09:00", to: "22:00", isClosed: false };
+
+      return {
+        ...prev,
+        workingHours: existing
+          ? prev.workingHours.map((d) =>
+              d.day === day ? updatedDay : d,
+            )
+          : [...prev.workingHours, updatedDay],
+      };
     });
   };
 
-  const toggle24h = (day: DayKey) => {
-    setOperations({
-      hours: {
-        ...operations.hours,
-        [day]: {
-          ...operations.hours[day],
-          is24h: !operations.hours[day].is24h,
-          slots: [],
-        },
-      },
-    });
+  const toggle24h = (day: WorkingDay) => {
+    setData((prev) => ({
+      ...prev,
+      workingHours: prev.workingHours.map((d) =>
+        d.day === day
+          ? {
+              ...d,
+              from: "00:00",
+              to: "23:30",
+              isClosed: false,
+            }
+          : d,
+      ),
+    }));
   };
 
-  const updateSlot = (
-    day: DayKey,
-    index: number,
-    key: "from" | "to",
-    value: string
+  const updateTime = (
+    day: WorkingDay,
+    field: "from" | "to",
+    value: string,
   ) => {
-    const updatedSlots = [...operations.hours[day].slots];
-    updatedSlots[index] = {
-      ...updatedSlots[index],
-      [key]: value,
-    };
-
-    setOperations({
-      hours: {
-        ...operations.hours,
-        [day]: {
-          ...operations.hours[day],
-          slots: updatedSlots,
-        },
-      },
-    });
+    setData((prev) => ({
+      ...prev,
+      workingHours: prev.workingHours.map((d) =>
+        d.day === day ? { ...d, [field]: value } : d,
+      ),
+    }));
   };
 
-  const addSlot = (day: DayKey) => {
-    setOperations({
-      hours: {
-        ...operations.hours,
-        [day]: {
-          ...operations.hours[day],
-          slots: [
-            ...operations.hours[day].slots,
-            { from: "09:00", to: "17:00" },
-          ],
-        },
-      },
-    });
+  const toggleFacility = (id: string) => {
+    setData((prev) => ({
+      ...prev,
+      facilities: prev.facilities.includes(id)
+        ? prev.facilities.filter((f) => f !== id)
+        : [...prev.facilities, id],
+    }));
   };
+//submit to backend
+  const handleFinish = async () => {
+  try {
+    await businessService.createBusiness(data);
+    // success → redirect / toast
+    navigate("/dashboard/analytics");
 
-  const removeSlot = (day: DayKey, index: number) => {
-    setOperations({
-      hours: {
-        ...operations.hours,
-        [day]: {
-          ...operations.hours[day],
-          slots: operations.hours[day].slots.filter((_, i) => i !== index),
-        },
-      },
-    });
-  };
+  } catch (error) {
+    console.error(error);
+  }
+};
 
   /* ================= UI ================= */
 
@@ -146,9 +145,9 @@ export default function Step3Operations() {
         Operations
       </Typography>
 
-      {/* ===== Opening Hours ===== */}
       {DAYS.map((day) => {
-        const data = operations.hours[day];
+        const d = getDayData(day, workingHours);
+        const enabled = d && !d.isClosed;
 
         return (
           <Box
@@ -158,90 +157,62 @@ export default function Step3Operations() {
             border="1px solid #E5E7EB"
             borderRadius={2}
           >
-            {/* Day header */}
             <Box display="flex" justifyContent="space-between">
-              <Typography textTransform="capitalize">{day}</Typography>
+              <Typography textTransform="capitalize">
+                {day}
+              </Typography>
               <Switch
-  checked={data.enabled}
-  onChange={() => toggleDay(day)}
-  sx={{
-    '& .MuiSwitch-switchBase.Mui-checked': {
-      color: '#000',
-    },
-    '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
-      backgroundColor: '#000',
-    },
-  }}
-/>
-
+                checked={!!enabled}
+                onChange={() => toggleDay(day)}
+              />
             </Box>
 
-            {data.enabled && (
+            {enabled && d && (
               <>
-                {/* 24h */}
                 <FormControlLabel
                   control={
                     <Checkbox
-                      checked={data.is24h}
+                      checked={
+                        d.from === "00:00" && d.to === "23:30"
+                      }
                       onChange={() => toggle24h(day)}
                     />
                   }
                   label="Open 24 hours"
                 />
 
-                {/* Slots */}
-                {!data.is24h &&
-                  data.slots.map((slot, index) => (
-                    <Box
-                      key={index}
-                      display="flex"
-                      gap={2}
-                      alignItems="center"
-                      mt={1}
+                {!(d.from === "00:00" && d.to === "23:30") && (
+                  <Box display="flex" gap={2} mt={1}>
+                    <Select
+                      size="small"
+                      value={d.from}
+                      onChange={(e) =>
+                        updateTime(day, "from", e.target.value)
+                      }
                     >
-                      <Select
-                        size="small"
-                        value={slot.from}
-                        onChange={(e) =>
-                          updateSlot(day, index, "from", e.target.value)
-                        }
-                      >
-                        {TIME_OPTIONS.map((t) => (
-                          <MenuItem key={t} value={t}>
-                            {t}
-                          </MenuItem>
-                        ))}
-                      </Select>
+                      {TIME_OPTIONS.map((t) => (
+                        <MenuItem key={t} value={t}>
+                          {t}
+                        </MenuItem>
+                      ))}
+                    </Select>
 
-                      <Typography>to</Typography>
+                    <Typography>to</Typography>
 
-                      <Select
-                        size="small"
-                        value={slot.to}
-                        onChange={(e) =>
-                          updateSlot(day, index, "to", e.target.value)
-                        }
-                      >
-                        {TIME_OPTIONS.map((t) => (
-                          <MenuItem key={t} value={t}>
-                            {t}
-                          </MenuItem>
-                        ))}
-                      </Select>
-
-                      <Button
-                        color="error"
-                        onClick={() => removeSlot(day, index)}
-                      >
-                        Remove
-                      </Button>
-                    </Box>
-                  ))}
-
-                {!data.is24h && (
-                  <Button sx={{ mt: 1, color: "#000" }} onClick={() => addSlot(day) } >
-                    + Add time slot
-                  </Button>
+                    <Select
+                      size="small"
+                      value={d.to}
+                      onChange={(e) =>
+                        updateTime(day, "to", e.target.value)
+                      }
+                    >
+                      {TIME_OPTIONS.map((t) => (
+                        <MenuItem key={t} value={t}>
+                          {t}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </Box>
                 )}
               </>
             )}
@@ -250,63 +221,65 @@ export default function Step3Operations() {
       })}
 
       <Divider sx={{ my: 3 }} />
-    
-      {/* ===== Facilities ===== */}
 
-       <Typography variant="h6" mt={4} mb={2}>
-  Facilities
-</Typography>
+      <Typography fontWeight={600} mb={2}>
+        Facilities
+      </Typography>
 
-<Grid container spacing={2}>
-  {facilitiesMock.map((facility) => (
-    <Grid key={facility.id} size={{ xs: 12, sm: 6, md: 4 }}>
-      <FormControlLabel
-        control={
-          <Checkbox
-            checked={facilities.includes(facility.id)}
-            onChange={() =>
-              setFacilities((prev) =>
-                prev.includes(facility.id)
-                  ? prev.filter((id) => id !== facility.id)
-                  : [...prev, facility.id]
-              )
-            }
-          />
-        }
-        label={facility.name}
-      />
-    </Grid>
-  ))}
-</Grid>
+      {facilitiesMock.map((f) => (
+        <FormControlLabel
+          key={f.id}
+          control={
+            <Checkbox
+              checked={facilities.includes(f.id)}
+              onChange={() => toggleFacility(f.id)}
+            />
+          }
+          label={f.name}
+        />
+      ))}
+         <Box mt={4} display="flex" gap={2}>
+  <Button
+    fullWidth
+    variant="outlined"
+    onClick={() => goToStep(2)}
+  >
+    Back
+  </Button>
+
+  <Button
+    fullWidth
+    sx={{
+      bgcolor: "#000",
+      color: "#fff",
+      "&:hover": { bgcolor: "#000" },
+    }}
+    onClick={handleFinish}
+
+  >
+    Finish
+  </Button>
+</Box>
 
 
-      
 
-      {/* ===== Footer ===== */}
-      <Box mt={3} display="flex" gap={2}>
-        <Button
-          fullWidth
-          sx={{
-            border: "1px solid #cbcbcb",
-            color: "#000",
-            textTransform: "none",
-          }}
-        >
-          Back
-        </Button>
-
-        <Button
-          fullWidth
-          sx={{
-            bgcolor: "#000",
-            color: "#fff",
-            "&:hover": { bgcolor: "#000" },
-            textTransform: "none",
-          }}
-        >
-          Continue 
-        </Button>
-      </Box>
     </Box>
   );
 }
+
+
+     /* <Button
+        fullWidth
+        sx={{
+          mt: 3,
+          bgcolor: "#000",
+          color: "#fff",
+          "&:hover": { bgcolor: "#000" },
+        }}
+        onClick={handleContinue}
+      >
+        Continue
+      </Button>
+    </Box>
+  );
+}*/
