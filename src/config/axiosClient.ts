@@ -25,6 +25,5 @@ axiosClient.interceptors.response.use(
     console.error(" ERROR STATUS:", error.response?.status);
     console.error(" ERROR DATA:", error.response?.data);
     return Promise.reject(error);
-  }
+  },
 );
-

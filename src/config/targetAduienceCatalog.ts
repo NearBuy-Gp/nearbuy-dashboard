@@ -1,4 +1,4 @@
-import {TargetAudience} from "../types/business"
+import { TargetAudience } from "../types/business";
 
 export const TARGET_AUDIENCE_OPTIONS = [
   { label: "Family", value: TargetAudience.FAMILY },

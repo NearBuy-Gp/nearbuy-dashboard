@@ -10,13 +10,11 @@ import {
   Button,
 } from "@mui/material";
 import { useBusinessOnboarding } from "../../context/BusinessOnboardingContext";
-import{ WorkingDay} from "../../types/business"
-import {WorkingHour} from "../../context/BusinessOnboardingContext"
+import { WorkingDay } from "../../types/business";
+import { WorkingHour } from "../../context/BusinessOnboardingContext";
 import { businessService } from "../../services/businessService";
-import {useBusinessStepper} from "../../context/BusinessStepperContext"
+import { useBusinessStepper } from "../../context/BusinessStepperContext";
 import { useNavigate } from "react-router-dom";
-
-
 
 /* ================= Helpers ================= */
 
@@ -30,18 +28,14 @@ const DAYS: WorkingDay[] = [
   "sunday",
 ];
 
-const facilitiesMock = [
-  { id: "home_delivery", name: "Home Delivery" },
-];
+const facilitiesMock = [{ id: "home_delivery", name: "Home Delivery" }];
 
 const generateTimeOptions = () => {
   const times: string[] = [];
   for (let h = 0; h < 24; h++) {
     for (let m = 0; m < 60; m += 30) {
       times.push(
-        `${h.toString().padStart(2, "0")}:${m
-          .toString()
-          .padStart(2, "0")}`,
+        `${h.toString().padStart(2, "0")}:${m.toString().padStart(2, "0")}`,
       );
     }
   }
@@ -50,20 +44,16 @@ const generateTimeOptions = () => {
 
 const TIME_OPTIONS = generateTimeOptions();
 
-const getDayData = (
-  day: WorkingDay,
-  workingHours: WorkingHour[],
-) =>
+const getDayData = (day: WorkingDay, workingHours: WorkingHour[]) =>
   workingHours.find((d) => d.day === day);
 
 /* ================= Component ================= */
 
 export default function Step3Operations() {
-
   const navigate = useNavigate();
-  
-  const { data, setData } = useBusinessOnboarding();
-    const { goToStep } = useBusinessStepper();
+
+  const { data, setData ,setBusinessId} = useBusinessOnboarding();
+  const { goToStep } = useBusinessStepper();
 
   const { workingHours, facilities } = data;
 
@@ -80,9 +70,7 @@ export default function Step3Operations() {
       return {
         ...prev,
         workingHours: existing
-          ? prev.workingHours.map((d) =>
-              d.day === day ? updatedDay : d,
-            )
+          ? prev.workingHours.map((d) => (d.day === day ? updatedDay : d))
           : [...prev.workingHours, updatedDay],
       };
     });
@@ -104,11 +92,7 @@ export default function Step3Operations() {
     }));
   };
 
-  const updateTime = (
-    day: WorkingDay,
-    field: "from" | "to",
-    value: string,
-  ) => {
+  const updateTime = (day: WorkingDay, field: "from" | "to", value: string) => {
     setData((prev) => ({
       ...prev,
       workingHours: prev.workingHours.map((d) =>
@@ -125,17 +109,21 @@ export default function Step3Operations() {
         : [...prev.facilities, id],
     }));
   };
-//submit to backend
+  //submit to backend
   const handleFinish = async () => {
-  try {
-    await businessService.createBusiness(data);
-    // success → redirect / toast
-    navigate("/dashboard/analytics");
+    try {
+     const res=  await businessService.createBusiness(data);
+     const businessId = res.data.business._id;
 
-  } catch (error) {
-    console.error(error);
-  }
-};
+         setBusinessId(businessId);
+
+     
+      // success → redirect / toast
+       navigate(`/dashboard/${businessId}`);
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   /* ================= UI ================= */
 
@@ -158,13 +146,8 @@ export default function Step3Operations() {
             borderRadius={2}
           >
             <Box display="flex" justifyContent="space-between">
-              <Typography textTransform="capitalize">
-                {day}
-              </Typography>
-              <Switch
-                checked={!!enabled}
-                onChange={() => toggleDay(day)}
-              />
+              <Typography textTransform="capitalize">{day}</Typography>
+              <Switch checked={!!enabled} onChange={() => toggleDay(day)} />
             </Box>
 
             {enabled && d && (
@@ -172,9 +155,7 @@ export default function Step3Operations() {
                 <FormControlLabel
                   control={
                     <Checkbox
-                      checked={
-                        d.from === "00:00" && d.to === "23:30"
-                      }
+                      checked={d.from === "00:00" && d.to === "23:30"}
                       onChange={() => toggle24h(day)}
                     />
                   }
@@ -186,9 +167,7 @@ export default function Step3Operations() {
                     <Select
                       size="small"
                       value={d.from}
-                      onChange={(e) =>
-                        updateTime(day, "from", e.target.value)
-                      }
+                      onChange={(e) => updateTime(day, "from", e.target.value)}
                     >
                       {TIME_OPTIONS.map((t) => (
                         <MenuItem key={t} value={t}>
@@ -202,9 +181,7 @@ export default function Step3Operations() {
                     <Select
                       size="small"
                       value={d.to}
-                      onChange={(e) =>
-                        updateTime(day, "to", e.target.value)
-                      }
+                      onChange={(e) => updateTime(day, "to", e.target.value)}
                     >
                       {TIME_OPTIONS.map((t) => (
                         <MenuItem key={t} value={t}>
@@ -238,48 +215,23 @@ export default function Step3Operations() {
           label={f.name}
         />
       ))}
-         <Box mt={4} display="flex" gap={2}>
-  <Button
-    fullWidth
-    variant="outlined"
-    onClick={() => goToStep(2)}
-  >
-    Back
-  </Button>
+      <Box mt={4} display="flex" gap={2}>
+        <Button fullWidth variant="outlined" onClick={() => goToStep(2)}>
+          Back
+        </Button>
 
-  <Button
-    fullWidth
-    sx={{
-      bgcolor: "#000",
-      color: "#fff",
-      "&:hover": { bgcolor: "#000" },
-    }}
-    onClick={handleFinish}
-
-  >
-    Finish
-  </Button>
-</Box>
-
-
-
+        <Button
+          fullWidth
+          sx={{
+            bgcolor: "#000",
+            color: "#fff",
+            "&:hover": { bgcolor: "#000" },
+          }}
+          onClick={handleFinish}
+        >
+          Finish
+        </Button>
+      </Box>
     </Box>
   );
 }
-
-
-     /* <Button
-        fullWidth
-        sx={{
-          mt: 3,
-          bgcolor: "#000",
-          color: "#fff",
-          "&:hover": { bgcolor: "#000" },
-        }}
-        onClick={handleContinue}
-      >
-        Continue
-      </Button>
-    </Box>
-  );
-}*/

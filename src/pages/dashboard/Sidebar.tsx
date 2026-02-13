@@ -5,18 +5,32 @@ import {
   ListItemText,
   Typography,
 } from "@mui/material";
-import { NavLink } from "react-router-dom";
 import { useBusinessOnboarding } from "../../context/BusinessOnboardingContext";
+import { NavLink, useParams } from "react-router-dom";
 
-
-const navItems = [
-  { label: "Overview", path: "/dashboard/analytics" },
-  { label: "Products / Services", path: "/dashboard/products" },
-  { label: "Business Profile", path: "/dashboard/profile" },
-];
 
 export default function Sidebar() {
   const { data } = useBusinessOnboarding();
+
+const { businessId } = useParams();
+
+  const isProductBusiness =
+    data.category === "store" || data.category === "restaurant";
+
+  const navItems = [
+    {
+      label: "Overview",
+      path: `/dashboard/${businessId}/analytics`,
+    },
+    {
+      label: isProductBusiness ? "Products" : "Services",
+      path: `/dashboard/${businessId}/products`,
+    },
+    {
+      label: "Business Profile",
+      path: `/dashboard/${businessId}/profile`,
+    },
+  ];
 
   return (
     <Box
@@ -56,7 +70,6 @@ export default function Sidebar() {
         ))}
       </List>
 
-      {/* Business info */}
       <Box
         sx={{
           position: "absolute",
@@ -78,5 +91,3 @@ export default function Sidebar() {
     </Box>
   );
 }
-
-

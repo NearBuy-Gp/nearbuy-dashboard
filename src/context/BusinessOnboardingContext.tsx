@@ -1,7 +1,11 @@
 import React, { createContext, useContext, useState } from "react";
-import{BusinessCategory , WorkingDay , MainItem ,TargetAudience} from "../types/business"
+import {
+  BusinessCategory,
+  WorkingDay,
+  MainItem,
+  TargetAudience,
+} from "../types/business";
 /* ========= TYPES ========= */
-
 
 export interface WorkingHour {
   day: WorkingDay;
@@ -19,6 +23,8 @@ export interface SocialLinks {
 }
 
 export interface BusinessOnboardingData {
+  
+   id?: string;
   /* ===== STEP 1 ===== */
   name: string;
   description: string;
@@ -30,7 +36,7 @@ export interface BusinessOnboardingData {
   website?: string;
   whatsappNumber?: string;
   social: SocialLinks;
-  mainItems:  MainItem[];
+  mainItems: MainItem[];
   mainItemsOthers: string[];
   targetAudience: TargetAudience[];
   targetAudienceOther: string[];
@@ -50,6 +56,9 @@ export interface BusinessOnboardingData {
 /* ========= INITIAL STATE ========= */
 
 const initialData: BusinessOnboardingData = {
+  
+  id: undefined,
+  
   // Step 1
   name: "",
   description: "",
@@ -84,6 +93,7 @@ interface BusinessOnboardingContextValue {
   data: BusinessOnboardingData;
   setData: React.Dispatch<React.SetStateAction<BusinessOnboardingData>>;
   resetData: () => void;
+  setBusinessId: (id: string) => void;
 }
 
 const BusinessOnboardingContext =
@@ -102,18 +112,27 @@ export const BusinessOnboardingProvider = ({
     setData(initialData);
   };
 
+  const setBusinessId = (id: string) => {
+    setData((prev) => ({
+      ...prev,
+      businessId: id,
+    }));
+  };
+
   return (
     <BusinessOnboardingContext.Provider
       value={{
         data,
         setData,
         resetData,
+        setBusinessId, 
       }}
     >
       {children}
     </BusinessOnboardingContext.Provider>
   );
 };
+
 
 /* ========= HOOK ========= */
 

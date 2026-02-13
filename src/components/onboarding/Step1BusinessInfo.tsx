@@ -30,19 +30,21 @@ import { useEffect, useRef, useState } from "react";
 import { useBusinessStepper } from "../../context/BusinessStepperContext";
 import { BUSINESS_CATALOG } from "../../config/businessCatalog";
 import { MAIN_ITEMS_CATALOG } from "../../config/mainItemsCatalog";
-import { BusinessCategory, BusinessType ,MainItem ,TargetAudience} from "../../types/business";
+import {
+  BusinessCategory,
+  BusinessType,
+  MainItem,
+  TargetAudience,
+} from "../../types/business";
 import { useBusinessOnboarding } from "../../context/BusinessOnboardingContext";
-import { TARGET_AUDIENCE_OPTIONS } from "../../config/targetAduienceCatalog"
-import {autoGenerationService} from "../../services/autoGenerationService"
+import { TARGET_AUDIENCE_OPTIONS } from "../../config/targetAduienceCatalog";
+import { autoGenerationService } from "../../services/autoGenerationService";
 /* ========= TYPES ========= */
 
 type CatalogItem = {
   label: string;
   value: MainItem;
 };
-
-
-
 
 export type SocialPlatform = "instagram" | "facebook" | "twitter" | "linkedIn";
 
@@ -65,9 +67,6 @@ const ICONS: Record<SocialPlatform, React.ReactNode> = {
   linkedIn: <LinkedInIcon />,
 };
 
-
-
-
 export default function Step1BusinessInfo() {
   const { completeStep } = useBusinessStepper();
 
@@ -87,26 +86,21 @@ export default function Step1BusinessInfo() {
 
   // Description & tags
   const hasValidMainItems =
-  data.mainItems.length > 0 &&
-  (
-    !data.mainItems.includes(MainItem.OTHERS) ||
-    data.mainItemsOthers.length > 0
-  );
+    data.mainItems.length > 0 &&
+    (!data.mainItems.includes(MainItem.OTHERS) ||
+      data.mainItemsOthers.length > 0);
 
-const hasValidTargetAudience =
-  data.targetAudience.length > 0 &&
-  (
-    !data.targetAudience.includes(TargetAudience.OTHERS) ||
-    data.targetAudienceOther.length > 0
-  );
+  const hasValidTargetAudience =
+    data.targetAudience.length > 0 &&
+    (!data.targetAudience.includes(TargetAudience.OTHERS) ||
+      data.targetAudienceOther.length > 0);
 
-const canGenerate =
-  !!data.name &&
-  !!data.category &&
-  !!data.type &&
-  hasValidMainItems &&
-  hasValidTargetAudience;
-
+  const canGenerate =
+    !!data.name &&
+    !!data.category &&
+    !!data.type &&
+    hasValidMainItems &&
+    hasValidTargetAudience;
 
   //SOCIAL STATE
   const [draft, setDraft] = useState<SocialItem>({
@@ -114,13 +108,11 @@ const canGenerate =
     url: "",
   });
 
-
   const [errors, setErrors] = useState<{
-  name?: string;
-  category?: string;
-  type?: string;
-}>({});
-
+    name?: string;
+    category?: string;
+    type?: string;
+  }>({});
 
   /* ========= HELPERS ========= */
 
@@ -134,31 +126,27 @@ const canGenerate =
     );
   };
 
-const [isGenerating, setIsGenerating] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
 
-const handleGenerate = async () => {
-  try {
-    setIsGenerating(true);
+  const handleGenerate = async () => {
+    try {
+      setIsGenerating(true);
 
-    const res = await autoGenerationService.generateBusiness(data);
+      const res = await autoGenerationService.generateBusiness(data);
 
-    setData((prev) => ({
-      ...prev,
-      description: res.data.description,
-      tags: res.data.tags,
-    }));
-  } catch (e) {
-    console.error("Auto generation failed", e);
-  } finally {
-    setIsGenerating(false);
-  }
-};
+      setData((prev) => ({
+        ...prev,
+        description: res.data.description,
+        tags: res.data.tags,
+      }));
+    } catch (e) {
+      console.error("Auto generation failed", e);
+    } finally {
+      setIsGenerating(false);
+    }
+  };
 
-
-
-
-const availableItems =
-  data.category ? MAIN_ITEMS_CATALOG[data.category] : [];
+  const availableItems = data.category ? MAIN_ITEMS_CATALOG[data.category] : [];
 
   /* ========= SOCIAL HANDLERS ========= */
 
@@ -198,34 +186,31 @@ const availableItems =
   /* ========= SUBMIT ========= */
 
   const handleContinue = () => {
-
-     const isValid = validateStep1();
+    const isValid = validateStep1();
     if (!isValid) return;
 
     completeStep(1);
   };
 
- 
   const validateStep1 = () => {
-  const newErrors: typeof errors = {};
+    const newErrors: typeof errors = {};
 
-  if (!data.name.trim()) {
-    newErrors.name = "Business name is required";
-  }
+    if (!data.name.trim()) {
+      newErrors.name = "Business name is required";
+    }
 
-  if (!data.category) {
-    newErrors.category = "Category is required";
-  }
+    if (!data.category) {
+      newErrors.category = "Category is required";
+    }
 
-  if (!data.type) {
-    newErrors.type = "Sub category is required";
-  }
+    if (!data.type) {
+      newErrors.type = "Sub category is required";
+    }
 
-  setErrors(newErrors);
+    setErrors(newErrors);
 
-  return Object.keys(newErrors).length === 0;
-};
-
+    return Object.keys(newErrors).length === 0;
+  };
 
   /* ========= UI ========= */
 
@@ -322,14 +307,14 @@ const availableItems =
           <Grid size={{ xs: 12, sm: 9 }}>
             <TextField
               value={data.name}
-               onChange={(e) => {
-    setData((prev) => ({ ...prev, name: e.target.value }));
+              onChange={(e) => {
+                setData((prev) => ({ ...prev, name: e.target.value }));
 
-    // clear error while typing
-    if (errors.name) {
-      setErrors((prev) => ({ ...prev, name: undefined }));
-    }
-  }}
+                // clear error while typing
+                if (errors.name) {
+                  setErrors((prev) => ({ ...prev, name: undefined }));
+                }
+              }}
               fullWidth
               label="Business Name *"
               error={!!errors.name}
@@ -353,22 +338,22 @@ const availableItems =
               label="Category *"
               value={data.category}
               error={!!errors.category}
-  helperText={errors.category}
-  onChange={(e) => {
-    const selectedCategory = e.target.value as BusinessCategory;
+              helperText={errors.category}
+              onChange={(e) => {
+                const selectedCategory = e.target.value as BusinessCategory;
 
-    setData((prev) => ({
-      ...prev,
-      category: selectedCategory,
-      type: "", // reset subCategory (type)
-    }));
+                setData((prev) => ({
+                  ...prev,
+                  category: selectedCategory,
+                  type: "", // reset subCategory (type)
+                }));
 
-    setErrors((prev) => ({
-      ...prev,
-      category: undefined,
-      type: undefined,
-    }));
-  }}
+                setErrors((prev) => ({
+                  ...prev,
+                  category: undefined,
+                  type: undefined,
+                }));
+              }}
             >
               {Object.entries(BUSINESS_CATALOG).map(([key, value]) => (
                 <MenuItem key={key} value={key}>
@@ -385,18 +370,18 @@ const availableItems =
               label="Sub Category *"
               value={data.type}
               disabled={!data.category}
-  error={!!errors.type}
-  helperText={errors.type}
-  onChange={(e) => {
-    setData((prev) => ({
-      ...prev,
-      type: e.target.value,
-    }));
+              error={!!errors.type}
+              helperText={errors.type}
+              onChange={(e) => {
+                setData((prev) => ({
+                  ...prev,
+                  type: e.target.value,
+                }));
 
-    if (errors.type) {
-      setErrors((prev) => ({ ...prev, type: undefined }));
-    }
-  }}
+                if (errors.type) {
+                  setErrors((prev) => ({ ...prev, type: undefined }));
+                }
+              }}
             >
               {data.category &&
                 BUSINESS_CATALOG[data.category].subCategories.map((sub) => (
@@ -415,236 +400,232 @@ const availableItems =
           </Typography>
 
           {TARGET_AUDIENCE_OPTIONS.map((item) => {
-    const selected = data.targetAudience.includes(item.value);
+            const selected = data.targetAudience.includes(item.value);
 
-    return (
-      <Chip
-        key={item.value}
-        label={item.label}
-        onClick={() =>
-          setData((prev) => ({
-            ...prev,
-            targetAudience: selected
-              ? prev.targetAudience.filter((x) => x !== item.value)
-              : [...prev.targetAudience, item.value],
-          }))
-        }
-        sx={{
-          mr: 1,
-          mt: 1,
-          border: "0.5px solid black",
-          bgcolor: selected ? "black" : "white",
-          borderRadius: "10px",
-          height: 25,
-          color: selected ? "white" : "black",
-          "&:hover": {
-            bgcolor: selected ? "black" : "#f5f5f5",
-          },
-        }}
-      />
-    );
-  })}
+            return (
+              <Chip
+                key={item.value}
+                label={item.label}
+                onClick={() =>
+                  setData((prev) => ({
+                    ...prev,
+                    targetAudience: selected
+                      ? prev.targetAudience.filter((x) => x !== item.value)
+                      : [...prev.targetAudience, item.value],
+                  }))
+                }
+                sx={{
+                  mr: 1,
+                  mt: 1,
+                  border: "0.5px solid black",
+                  bgcolor: selected ? "black" : "white",
+                  borderRadius: "10px",
+                  height: 25,
+                  color: selected ? "white" : "black",
+                  "&:hover": {
+                    bgcolor: selected ? "black" : "#f5f5f5",
+                  },
+                }}
+              />
+            );
+          })}
 
-  {/* ===== Custom Audience ===== */}
-  <Box mt={2} display="flex" gap={1}>
-    <TextField
-      size="small"
-      placeholder="Add custom audience..."
-      InputProps={{ sx: { borderRadius: "10px", height: 48 } }}
-      value={customAudience}
-      onChange={(e) => setCustomAudience(e.target.value)}
-      fullWidth
-    />
+          {/* ===== Custom Audience ===== */}
+          <Box mt={2} display="flex" gap={1}>
+            <TextField
+              size="small"
+              placeholder="Add custom audience..."
+              InputProps={{ sx: { borderRadius: "10px", height: 48 } }}
+              value={customAudience}
+              onChange={(e) => setCustomAudience(e.target.value)}
+              fullWidth
+            />
 
-    <IconButton
-  onClick={() => {
-    const value = customAudience.trim();
-    if (!value) return;
+            <IconButton
+              onClick={() => {
+                const value = customAudience.trim();
+                if (!value) return;
 
-    setData((prev) => ({
-      ...prev,
+                setData((prev) => ({
+                  ...prev,
 
-      // enum
-      targetAudience: prev.targetAudience.includes(TargetAudience.OTHERS)
-        ? prev.targetAudience
-        : [...prev.targetAudience, TargetAudience.OTHERS],
+                  // enum
+                  targetAudience: prev.targetAudience.includes(
+                    TargetAudience.OTHERS,
+                  )
+                    ? prev.targetAudience
+                    : [...prev.targetAudience, TargetAudience.OTHERS],
 
-      // custom text 
-      targetAudienceOther: prev.targetAudienceOther.includes(value)
-        ? prev.targetAudienceOther
-        : [...prev.targetAudienceOther, value],
-    }));
+                  // custom text
+                  targetAudienceOther: prev.targetAudienceOther.includes(value)
+                    ? prev.targetAudienceOther
+                    : [...prev.targetAudienceOther, value],
+                }));
 
-    setCustomAudience("");
-  }}
->
-  <AddIcon />
-</IconButton>
-
-
-  </Box>
+                setCustomAudience("");
+              }}
+            >
+              <AddIcon />
+            </IconButton>
+          </Box>
         </Box>
 
         {/* ===== Main Items ===== */}
 
-<Box mt={4}>
-  <Typography fontWeight={500}>Main Items</Typography>
+        <Box mt={4}>
+          <Typography fontWeight={500}>Main Items</Typography>
 
-  {availableItems.map((item) => {
-    const selected = data.mainItems.includes(item.value);
+          {availableItems.map((item) => {
+            const selected = data.mainItems.includes(item.value);
 
-    return (
-      <Chip
-        key={item.value}
-        label={item.label}
-        onClick={() =>
-  setData((prev) => ({
-    ...prev,
-    mainItems: selected
-      ? prev.mainItems.filter((x) => x !== item.value)
-      : [...prev.mainItems, item.value],
-  }))
-}
+            return (
+              <Chip
+                key={item.value}
+                label={item.label}
+                onClick={() =>
+                  setData((prev) => ({
+                    ...prev,
+                    mainItems: selected
+                      ? prev.mainItems.filter((x) => x !== item.value)
+                      : [...prev.mainItems, item.value],
+                  }))
+                }
+                sx={{
+                  mr: 1,
+                  mt: 1,
+                  border: "0.5px solid black",
+                  bgcolor: selected ? "black" : "white",
+                  borderRadius: "10px",
+                  height: 25,
+                  color: selected ? "white" : "black",
+                }}
+              />
+            );
+          })}
 
-        sx={{
-          mr: 1,
-          mt: 1,
-          border: "0.5px solid black",
-          bgcolor: selected ? "black" : "white",
-          borderRadius: "10px",
-          height: 25,
-          color: selected ? "white" : "black",
-        }}
-      />
-    );
-  })}
+          {/* ===== Custom Item ===== */}
+          <Box mt={2} display="flex" gap={1}>
+            <TextField
+              size="small"
+              InputProps={{ sx: { borderRadius: "10px", height: 48 } }}
+              placeholder="Add custom item..."
+              fullWidth
+              value={customItem}
+              onChange={(e) => setCustomItem(e.target.value)}
+            />
 
-  {/* ===== Custom Item ===== */}
-  <Box mt={2} display="flex" gap={1}>
-    <TextField
-      size="small"
-     InputProps={{ sx: { borderRadius: "10px", height: 48 } }}
-      placeholder="Add custom item..."
-      fullWidth
-      value={customItem}
-      onChange={(e) => setCustomItem(e.target.value)}
-    />
+            <IconButton
+              onClick={() => {
+                const value = customItem.trim();
+                if (!value) return;
 
-    <IconButton
-  onClick={() => {
-    const value = customItem.trim();
-    if (!value) return;
+                setData((prev) => ({
+                  ...prev,
 
-    setData((prev) => ({
-      ...prev,
+                  mainItems: prev.mainItems.includes(MainItem.OTHERS)
+                    ? prev.mainItems
+                    : [...prev.mainItems, MainItem.OTHERS],
 
-      mainItems: prev.mainItems.includes(MainItem.OTHERS)
-        ? prev.mainItems
-        : [...prev.mainItems, MainItem.OTHERS],
+                  mainItemsOthers: prev.mainItemsOthers.includes(value)
+                    ? prev.mainItemsOthers
+                    : [...prev.mainItemsOthers, value],
+                }));
 
-      mainItemsOthers: prev.mainItemsOthers.includes(value)
-        ? prev.mainItemsOthers
-        : [...prev.mainItemsOthers, value],
-    }));
-
-    setCustomItem("");
-  }}
->
-  <AddIcon />
-</IconButton>
-
-  </Box>
-</Box>
-
+                setCustomItem("");
+              }}
+            >
+              <AddIcon />
+            </IconButton>
+          </Box>
+        </Box>
 
         <Grid container spacing={2} mt={3}>
-  {/* ================= Description ================= */}
-  <Grid size={{ xs: 12}}>
-    <TextField
-      fullWidth
-      multiline
-      rows={4}
-      label="Description (Optional)"
-      placeholder="Auto-generated description will appear here"
-      InputProps={{
-        sx: { borderRadius: "12px" },
-      }}
-      value={data.description}
-      onChange={(e) =>
-        setData((prev) => ({
-          ...prev,
-          description: e.target.value,
-        }))
-      }
-    />
-  </Grid>
+          {/* ================= Description ================= */}
+          <Grid size={{ xs: 12 }}>
+            <TextField
+              fullWidth
+              multiline
+              rows={4}
+              label="Description (Optional)"
+              placeholder="Auto-generated description will appear here"
+              InputProps={{
+                sx: { borderRadius: "12px" },
+              }}
+              value={data.description}
+              onChange={(e) =>
+                setData((prev) => ({
+                  ...prev,
+                  description: e.target.value,
+                }))
+              }
+            />
+          </Grid>
 
-  {/* ================= Generated Tags ================= */}
-  {data.tags.length > 0 && (
-  <Grid size={{ xs: 12}}>
-      <Typography fontSize={13} mb={1} color="text.secondary">
-        Generated Tags
-      </Typography>
+          {/* ================= Generated Tags ================= */}
+          {data.tags.length > 0 && (
+            <Grid size={{ xs: 12 }}>
+              <Typography fontSize={13} mb={1} color="text.secondary">
+                Generated Tags
+              </Typography>
 
-      <Box display="flex" flexWrap="wrap" gap={1}>
-        {data.tags.map((tag, index) => (
-          <Chip
-            key={index}
-            label={tag}
-            onDelete={() =>
-              setData((prev) => ({
-                ...prev,
-                tags: prev.tags.filter((t) => t !== tag),
-              }))
-            }
-            sx={{
-              borderRadius: "10px",
-              bgcolor: "#F5F5F5",
-            }}
-          />
-        ))}
-      </Box>
-    </Grid>
-  )}
+              <Box display="flex" flexWrap="wrap" gap={1}>
+                {data.tags.map((tag, index) => (
+                  <Chip
+                    key={index}
+                    label={tag}
+                    onDelete={() =>
+                      setData((prev) => ({
+                        ...prev,
+                        tags: prev.tags.filter((t) => t !== tag),
+                      }))
+                    }
+                    sx={{
+                      borderRadius: "10px",
+                      bgcolor: "#F5F5F5",
+                    }}
+                  />
+                ))}
+              </Box>
+            </Grid>
+          )}
 
-  {/* ================= Generate Button ================= */}
-  <Grid size = {{xs:12}}>
-    <Box display="flex" alignItems="center" gap={2}>
-      <Button
-        size="small"
-        disabled={!canGenerate || isGenerating}
-        onClick={handleGenerate}
-        startIcon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}
-        sx={{
-          bgcolor: "black",
-          color: "white",
-          borderRadius: "10px",
-          height: 36,
-          px: 3,
-          fontSize: 13,
-          textTransform: "none",
-          "&:hover": {
-            bgcolor: "#222",
-          },
-          "&:disabled": {
-            bgcolor: "#E5E7EB",
-            color: "#9CA3AF",
-          },
-        }}
-      >
-        {isGenerating ? "Generating..." : "Generate"}
-      </Button>
+          {/* ================= Generate Button ================= */}
+          <Grid size={{ xs: 12 }}>
+            <Box display="flex" alignItems="center" gap={2}>
+              <Button
+                size="small"
+                disabled={!canGenerate || isGenerating}
+                onClick={handleGenerate}
+                startIcon={<AutoAwesomeIcon sx={{ fontSize: 16 }} />}
+                sx={{
+                  bgcolor: "black",
+                  color: "white",
+                  borderRadius: "10px",
+                  height: 36,
+                  px: 3,
+                  fontSize: 13,
+                  textTransform: "none",
+                  "&:hover": {
+                    bgcolor: "#222",
+                  },
+                  "&:disabled": {
+                    bgcolor: "#E5E7EB",
+                    color: "#9CA3AF",
+                  },
+                }}
+              >
+                {isGenerating ? "Generating..." : "Generate"}
+              </Button>
 
-      {!canGenerate && (
-        <Typography fontSize={12} color="error">
-          Please complete all above fields  to enable auto-generated description
-        </Typography>
-      )}
-    </Box>
-  </Grid>
-</Grid>
-
-
+              {!canGenerate && (
+                <Typography fontSize={12} color="error">
+                  Please complete all above fields to enable auto-generated
+                  description
+                </Typography>
+              )}
+            </Box>
+          </Grid>
+        </Grid>
 
         <Divider sx={{ my: 4 }} />
 

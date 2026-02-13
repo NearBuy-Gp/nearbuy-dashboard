@@ -43,9 +43,7 @@ export default function AnalyticsOverview() {
           <Box display="flex" gap={1} flexWrap="wrap">
             {data.name && <Chip label="Profile Complete" />}
             {data.images.length > 0 && <Chip label="Images Added" />}
-            {data.workingHours.length > 0 && (
-              <Chip label="Working Hours Set" />
-            )}
+            {data.workingHours.length > 0 && <Chip label="Working Hours Set" />}
           </Box>
         </CardContent>
       </Card>
@@ -53,7 +51,7 @@ export default function AnalyticsOverview() {
       {/* Metrics */}
       <Grid container spacing={2} mb={3}>
         {metrics.map((item) => (
-          <Grid size ={{xs:12 , md :3 }} key={item.title}>
+          <Grid size={{ xs: 12, md: 3 }} key={item.title}>
             <Card>
               <CardContent>
                 <Typography variant="body2" color="text.secondary">
@@ -62,10 +60,7 @@ export default function AnalyticsOverview() {
                 <Typography variant="h5" mt={1}>
                   {item.value}
                 </Typography>
-                <Typography
-                  variant="caption"
-                  color={`${item.color}.main`}
-                >
+                <Typography variant="caption" color={`${item.color}.main`}>
                   {item.change} vs last week
                 </Typography>
               </CardContent>
@@ -74,66 +69,61 @@ export default function AnalyticsOverview() {
         ))}
       </Grid>
 
-     {/* ===== INSIGHTS ===== */}
-<Stack spacing={2} mt={4}>
-  {data.images.length === 0 && (
-    <Card>
-      <CardContent>
-        <Box display="flex" gap={2}>
-          <Typography fontSize={22}>📸</Typography>
+      {/* ===== INSIGHTS ===== */}
+      <Stack spacing={2} mt={4}>
+        {data.images.length === 0 && (
+          <Card>
+            <CardContent>
+              <Box display="flex" gap={2}>
+                <Typography fontSize={22}>📸</Typography>
 
-          <Box>
-            <Typography fontWeight={600}>
-              Add business images
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Businesses with images get up to 35% more profile views
-            </Typography>
-          </Box>
-        </Box>
-      </CardContent>
-    </Card>
-  )}
+                <Box>
+                  <Typography fontWeight={600}>Add business images</Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    Businesses with images get up to 35% more profile views
+                  </Typography>
+                </Box>
+              </Box>
+            </CardContent>
+          </Card>
+        )}
 
-  {!data.phone && !data.whatsappNumber && (
-    <Card>
-      <CardContent>
-        <Box display="flex" gap={2}>
-          <Typography fontSize={22}>📞</Typography>
+        {!data.phone && !data.whatsappNumber && (
+          <Card>
+            <CardContent>
+              <Box display="flex" gap={2}>
+                <Typography fontSize={22}>📞</Typography>
 
-          <Box>
-            <Typography fontWeight={600}>
-              Add contact number
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Let customers reach you via phone or WhatsApp easily
-            </Typography>
-          </Box>
-        </Box>
-      </CardContent>
-    </Card>
-  )}
+                <Box>
+                  <Typography fontWeight={600}>Add contact number</Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    Let customers reach you via phone or WhatsApp easily
+                  </Typography>
+                </Box>
+              </Box>
+            </CardContent>
+          </Card>
+        )}
 
-  {Object.keys(data.social).length === 0 && (
-    <Card>
-      <CardContent>
-        <Box display="flex" gap={2}>
-          <Typography fontSize={22}>🌐</Typography>
+        {Object.keys(data.social).length === 0 && (
+          <Card>
+            <CardContent>
+              <Box display="flex" gap={2}>
+                <Typography fontSize={22}>🌐</Typography>
 
-          <Box>
-            <Typography fontWeight={600}>
-              Add social media links
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              Social profiles increase trust and brand credibility
-            </Typography>
-          </Box>
-        </Box>
-      </CardContent>
-    </Card>
-  )}
-</Stack>
-
+                <Box>
+                  <Typography fontWeight={600}>
+                    Add social media links
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    Social profiles increase trust and brand credibility
+                  </Typography>
+                </Box>
+              </Box>
+            </CardContent>
+          </Card>
+        )}
+      </Stack>
     </Box>
   );
 }

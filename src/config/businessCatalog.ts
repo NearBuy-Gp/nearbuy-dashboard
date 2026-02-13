@@ -1,7 +1,7 @@
 import { BusinessType, BusinessCategory } from "../types/business";
 
 export const BUSINESS_CATALOG: Record<
-  Exclude<BusinessCategory,"">,
+  Exclude<BusinessCategory, "">,
   {
     label: string;
     subCategories: { id: BusinessType; label: string }[];

@@ -21,8 +21,7 @@ export const autoGenerationService = {
 
     return axiosClient.post<AutoGenerationResponse>(
       "/api/auto-generation/business",
-      payload
+      payload,
     );
   },
 };
-

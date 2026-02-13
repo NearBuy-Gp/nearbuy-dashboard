@@ -9,10 +9,9 @@ function App() {
     <ErrorProvider>
       <GlobalInterceptorHandler />
       <CssBaseline />
-         <BusinessOnboardingProvider>
+      <BusinessOnboardingProvider>
         <AppRoutes />
       </BusinessOnboardingProvider>
-
     </ErrorProvider>
   );
 }

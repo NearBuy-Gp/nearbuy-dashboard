@@ -26,9 +26,8 @@ export default function Step2Location() {
   const [isEditing, setIsEditing] = useState(true);
 
   const [errors, setErrors] = useState<{
-  address?: string;
-}>({});
-
+    address?: string;
+  }>({});
 
   const lat = data.location.coordinates[1] || DEFAULT_LOCATION.lat;
   const lng = data.location.coordinates[0] || DEFAULT_LOCATION.lng;
@@ -43,28 +42,27 @@ export default function Step2Location() {
   };
 
   const handleSelectLocation = ({
-  lat,
-  lng,
-  address,
-}: {
-  lat: number;
-  lng: number;
-  address: string;
-}) => {
-  setData((prev) => ({
-    ...prev,
+    lat,
+    lng,
     address,
-    location: {
-      coordinates: [lng, lat],
-    },
-  }));
+  }: {
+    lat: number;
+    lng: number;
+    address: string;
+  }) => {
+    setData((prev) => ({
+      ...prev,
+      address,
+      location: {
+        coordinates: [lng, lat],
+      },
+    }));
 
-  // clear address error once location is selected
-  if (errors.address) {
-    setErrors((prev) => ({ ...prev, address: undefined }));
-  }
-};
-
+    // clear address error once location is selected
+    if (errors.address) {
+      setErrors((prev) => ({ ...prev, address: undefined }));
+    }
+  };
 
   const getCurrentLocation = async () => {
     navigator.geolocation.getCurrentPosition(async (pos) => {
@@ -83,33 +81,30 @@ export default function Step2Location() {
   };
 
   const validateStep2 = () => {
-  const newErrors: typeof errors = {};
+    const newErrors: typeof errors = {};
 
-  // Address text
-  if (!data.address?.trim()) {
-    newErrors.address = "Address is required";
-  }
+    // Address text
+    if (!data.address?.trim()) {
+      newErrors.address = "Address is required";
+    }
 
-  // Location coordinates
-  if (
-    !data.location ||
-    !data.location.coordinates ||
-    data.location.coordinates.length !== 2 ||
-    !data.location.coordinates[0] ||
-    !data.location.coordinates[1]
-  ) {
-    newErrors.address = "Please select a location from the map";
-  }
+    // Location coordinates
+    if (
+      !data.location ||
+      !data.location.coordinates ||
+      data.location.coordinates.length !== 2 ||
+      !data.location.coordinates[0] ||
+      !data.location.coordinates[1]
+    ) {
+      newErrors.address = "Please select a location from the map";
+    }
 
-  setErrors(newErrors);
+    setErrors(newErrors);
 
-  return Object.keys(newErrors).length === 0;
-};
-
-
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleContinue = () => {
-
     const isValid = validateStep2();
     if (!isValid) return;
 
@@ -156,16 +151,17 @@ export default function Step2Location() {
                 fullWidth
                 label="Address *"
                 value={data.address}
-error={!!errors.address}
-  helperText={errors.address}
-  onChange={(e) => {
-    handleAddressChange(e.target.value);
+                error={!!errors.address}
+                helperText={errors.address}
+                onChange={(e) => {
+                  handleAddressChange(e.target.value);
 
-    // clear error once user starts typing
-    if (errors.address) {
-      setErrors((prev) => ({ ...prev, address: undefined }));
-    }
-  }}                InputProps={{
+                  // clear error once user starts typing
+                  if (errors.address) {
+                    setErrors((prev) => ({ ...prev, address: undefined }));
+                  }
+                }}
+                InputProps={{
                   endAdornment: (
                     <IconButton onClick={getCurrentLocation}>
                       <MyLocationIcon />

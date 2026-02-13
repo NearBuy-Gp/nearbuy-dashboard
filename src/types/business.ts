@@ -117,7 +117,6 @@ export enum MainItem {
   OTHERS = "others",
 }
 
-
 export enum TargetAudience {
   FAMILY = "family",
   ATHLETES = "athletes",
@@ -127,9 +126,6 @@ export enum TargetAudience {
   OTHERS = "others",
 }
 
-
-
-
 export type BusinessCategory =
   | "store"
   | "restaurant"
@@ -137,13 +133,11 @@ export type BusinessCategory =
   | "gym"
   | "service";
 
-  export type WorkingDay =
-    | "monday"
-    | "tuesday"
-    | "wednesday"
-    | "thursday"
-    | "friday"
-    | "saturday"
-    | "sunday";
-
-
+export type WorkingDay =
+  | "monday"
+  | "tuesday"
+  | "wednesday"
+  | "thursday"
+  | "friday"
+  | "saturday"
+  | "sunday";

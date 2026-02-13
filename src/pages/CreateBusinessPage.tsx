@@ -67,7 +67,7 @@ function CreateBusinessContent() {
 export default function CreateBusinessPage() {
   return (
     <BusinessStepperProvider>
-        <CreateBusinessContent />
+      <CreateBusinessContent />
     </BusinessStepperProvider>
   );
 }
