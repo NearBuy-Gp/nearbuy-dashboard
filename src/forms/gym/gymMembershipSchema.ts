@@ -37,6 +37,7 @@ export const gymMembershipSchema: FormField[] = [
     type: "text",
     placeholder: "e.g. 1 month / 3 months / year",
     grid: 6,
+    isAttribute: true,
   },
   {
     name: "accessLevel",
@@ -44,6 +45,8 @@ export const gymMembershipSchema: FormField[] = [
     type: "text",
     placeholder: "Gym, Classes, VIP, Sauna",
     grid: 12,
+    isAttribute: true,
+
   },
   {
     name: "benefits",
@@ -56,5 +59,6 @@ export const gymMembershipSchema: FormField[] = [
       { label: "Sauna", value: "sauna" },
       { label: "PT Discount", value: "pt_discount" },
     ],
+  isAttribute: true,
   },
 ];

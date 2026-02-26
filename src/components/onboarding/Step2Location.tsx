@@ -22,6 +22,8 @@ const DEFAULT_LOCATION = {
 export default function Step2Location() {
   const { completeStep } = useBusinessStepper();
   const { data, setData } = useBusinessOnboarding();
+  const { goToStep } = useBusinessStepper();
+  
 
   const [isEditing, setIsEditing] = useState(true);
 
@@ -205,6 +207,7 @@ export default function Step2Location() {
             color: "#000",
             textTransform: "none",
           }}
+          onClick={() => goToStep(1)}
         >
           Back
         </Button>

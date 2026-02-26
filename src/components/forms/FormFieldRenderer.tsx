@@ -9,6 +9,7 @@ import {
 import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
 import { FormField } from "../../forms/types";
 import MultiSelectChips from "./MultiSelectChips";
+import TagsInput from "./TagsInput";
 
 interface Props {
   field: FormField;
@@ -92,53 +93,68 @@ export default function FormFieldRenderer({
             width: "100%",
             justifyContent: "space-between",
             margin: 0,
+            
           }}
           label={field.label}
           labelPlacement="start"
           control={
             <Switch
-              checked={Boolean(value)}
-              onChange={(e) => onChange?.(e.target.checked)}
-            />
+  checked={value ?? false}
+  onChange={(e) => onChange?.(e.target.checked)}
+  sx={{
+    "& .MuiSwitch-switchBase.Mui-checked": {
+      color: "#000", // circle when ON
+    },
+    "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
+      backgroundColor: "#ccc", //track  ON
+      opacity: 1,
+    },
+    "& .MuiSwitch-track": {
+      backgroundColor: "#ccc", //  OFF
+      opacity: 1,
+    },
+  }}
+/>
           }
         />
       );
 
-    case "image":
-      return (
-        <Box
-          sx={{
-            border: "1px dashed #D0D5DD",
-            borderRadius: 2,
-            height: 120,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            cursor: "pointer",
-            "&:hover": {
-              backgroundColor: "#FAFAFA",
-            },
-          }}
-          onClick={() =>
-            document.getElementById(field.name)?.click()
-          }
-        >
-          <CloudUploadOutlinedIcon sx={{ mb: 1, color: "#667085" }} />
-          <Typography variant="body2" color="text.secondary">
-            {field.label}
-          </Typography>
+   case "image":
+  return (
+    <Box
+      sx={{
+        border: "1px dashed #D0D5DD",
+        borderRadius: 2,
+        height: 120,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        cursor: "pointer",
+        "&:hover": {
+          backgroundColor: "#FAFAFA",
+        },
+      }}
+      onClick={() => document.getElementById(field.name)?.click()}
+    >
+      <CloudUploadOutlinedIcon sx={{ mb: 1, color: "#667085" }} />
 
-          <input
-            id={field.name}
-            type="file"
-            hidden
-            onChange={(e) =>
-              onChange?.(e.target.files?.[0] ?? null)
-            }
-          />
-        </Box>
-      );
+      <Typography variant="body2" color="text.secondary">
+        {field.label}
+      </Typography>
+
+      <input
+        id={field.name}
+        type="file"
+        hidden
+        onChange={(e) =>
+          onChange?.(
+            e.target.files ? Array.from(e.target.files) : []
+          )
+        }
+      />
+    </Box>
+  );
 
     case "multiselect":
       return (
@@ -149,6 +165,14 @@ export default function FormFieldRenderer({
           onChange={(val) => onChange?.(val)}
         />
       );
+      case "tags":
+  return (
+    <TagsInput
+      label={field.label}
+      value={value ?? []}
+      onChange={(val) => onChange?.(val)}
+    />
+  );
 
     default:
       return null;

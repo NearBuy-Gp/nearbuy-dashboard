@@ -2,7 +2,7 @@ import { FormField } from "../types";
 
 export const electronicsSchema: FormField[] = [
   {
-    name: "photo",
+    name: "images",
     label: "Product Image",
     type: "image",
     required: true,

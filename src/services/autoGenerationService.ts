@@ -16,7 +16,7 @@ export const autoGenerationService = {
       mainItems: data.mainItems,
       mainItemsOthers: data.mainItemsOthers,
       targetAudience: data.targetAudience,
-      targetAudienceOther: data.targetAudienceOther,
+      targetAudienceOthers: data.targetAudienceOther,
     };
 
     return axiosClient.post<AutoGenerationResponse>(

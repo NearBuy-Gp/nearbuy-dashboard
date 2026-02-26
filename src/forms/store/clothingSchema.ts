@@ -2,7 +2,7 @@ import { FormField } from "../types";
 
 export const clothingSchema: FormField[] = [
   {
-    name: "photo",
+    name: "images",
     label: "Product Image",
     type: "image",
     required: true,
@@ -23,7 +23,7 @@ export const clothingSchema: FormField[] = [
   },
 
   // 🔹 STATIC LIST
-  {
+  /*{
     name: "targetAudience",
     label: "Target Audience",
     type: "select",
@@ -36,7 +36,7 @@ export const clothingSchema: FormField[] = [
       { label: "Babies", value: "babies" },
     ],
   },
-
+*/
   //  API
   {
     name: "categoryId",
@@ -46,30 +46,38 @@ export const clothingSchema: FormField[] = [
     grid: 6,
   },
 
-  {
-    name: "sizesAvailable",
-    label: "Sizes Available",
-    type: "text",
-    placeholder: "S / M / L / XL",
+   {
+    name: "size",
+    label: "Available Sizes",
+    type: "select",
     grid: 6,
+    options: [
+  { label: "Small", value: "small" },
+  { label: "Medium", value: "medium" },
+  { label: "Large", value: "large" },
+],
+   isAttribute: true,
   },
   {
     name: "colorsAvailable",
     label: "Colors Available",
-    type: "text",
+    type: "tags",
     grid: 6,
+    isAttribute: true,
   },
   {
     name: "material",
     label: "Material",
     type: "text",
     grid: 6,
+    isAttribute: true,
   },
   {
     name: "brand",
     label: "Brand",
     type: "text",
     grid: 6,
+    isAttribute: true,
   },
   {
     name: "price",
@@ -84,5 +92,6 @@ export const clothingSchema: FormField[] = [
     type: "number",
     required: true,
     grid: 3,
+    isAttribute: true,
   },
 ];

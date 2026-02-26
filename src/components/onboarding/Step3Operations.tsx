@@ -8,10 +8,12 @@ import {
   MenuItem,
   Divider,
   Button,
+  Grid
 } from "@mui/material";
 import { useBusinessOnboarding } from "../../context/BusinessOnboardingContext";
 import { WorkingDay } from "../../types/business";
 import { WorkingHour } from "../../context/BusinessOnboardingContext";
+import { FACILITIES_CATALOG } from "../../config/facilitiesCatalog";
 import { businessService } from "../../services/businessService";
 import { useBusinessStepper } from "../../context/BusinessStepperContext";
 import { useNavigate } from "react-router-dom";
@@ -27,8 +29,6 @@ const DAYS: WorkingDay[] = [
   "saturday",
   "sunday",
 ];
-
-const facilitiesMock = [{ id: "home_delivery", name: "Home Delivery" }];
 
 const generateTimeOptions = () => {
   const times: string[] = [];
@@ -76,21 +76,21 @@ export default function Step3Operations() {
     });
   };
 
+
   const toggle24h = (day: WorkingDay) => {
-    setData((prev) => ({
-      ...prev,
-      workingHours: prev.workingHours.map((d) =>
-        d.day === day
-          ? {
-              ...d,
-              from: "00:00",
-              to: "23:30",
-              isClosed: false,
-            }
-          : d,
-      ),
-    }));
-  };
+  setData((prev) => ({
+    ...prev,
+    workingHours: prev.workingHours.map((d) => {
+      if (d.day !== day) return d;
+
+      const isCurrently24h = d.from === "00:00" && d.to === "23:30";
+      return isCurrently24h
+        ? { ...d, from: "09:00", to: "22:00" } 
+        : { ...d, from: "00:00", to: "23:30" };
+    }),
+  }));
+};
+
 
   const updateTime = (day: WorkingDay, field: "from" | "to", value: string) => {
     setData((prev) => ({
@@ -100,6 +100,10 @@ export default function Step3Operations() {
       ),
     }));
   };
+
+ const category = data.category || "store";
+const facilitiesList = FACILITIES_CATALOG[category]?.facilities || [];
+
 
   const toggleFacility = (id: string) => {
     setData((prev) => ({
@@ -147,7 +151,16 @@ export default function Step3Operations() {
           >
             <Box display="flex" justifyContent="space-between">
               <Typography textTransform="capitalize">{day}</Typography>
-              <Switch checked={!!enabled} onChange={() => toggleDay(day)} />
+<Switch
+  checked={!!enabled}
+  onChange={() => toggleDay(day)}
+  sx={{
+    '& .Mui-checked': {
+      '& .MuiSwitch-thumb': { backgroundColor: 'black' },
+      '& + .MuiSwitch-track': { backgroundColor: '#888' }, 
+    },
+  }}
+/>
             </Box>
 
             {enabled && d && (
@@ -157,6 +170,10 @@ export default function Step3Operations() {
                     <Checkbox
                       checked={d.from === "00:00" && d.to === "23:30"}
                       onChange={() => toggle24h(day)}
+                      sx={{
+              color: 'black',
+              '&.Mui-checked': { color: 'black' },
+            }}
                     />
                   }
                   label="Open 24 hours"
@@ -203,20 +220,35 @@ export default function Step3Operations() {
         Facilities
       </Typography>
 
-      {facilitiesMock.map((f) => (
-        <FormControlLabel
-          key={f.id}
-          control={
-            <Checkbox
-              checked={facilities.includes(f.id)}
-              onChange={() => toggleFacility(f.id)}
-            />
-          }
-          label={f.name}
-        />
-      ))}
+      <Grid container spacing={2}>
+  {facilitiesList.map((f) => (
+    <Grid size = {{xs:6}} key={f.id}>
+      <FormControlLabel
+        control={
+          <Checkbox
+            checked={facilities.includes(f.id)}
+            onChange={() => toggleFacility(f.id)}
+            sx={{
+              color: 'black',
+              '&.Mui-checked': { color: 'black' },
+            }}
+          />
+        }
+        label={f.label}
+      />
+    </Grid>
+  ))}
+</Grid>
       <Box mt={4} display="flex" gap={2}>
-        <Button fullWidth variant="outlined" onClick={() => goToStep(2)}>
+        <Button
+          fullWidth
+          sx={{
+            border: "1px solid #cbcbcb",
+            color: "#000",
+            textTransform: "none",
+          }}
+          onClick={() => goToStep(2)}
+        >
           Back
         </Button>
 

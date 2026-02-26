@@ -3,38 +3,57 @@ import {
   Button,
   Card,
   CardContent,
-  TextField,
   Typography,
-  InputAdornment,
   Chip,
+  Grid,
+  Skeleton,
 } from "@mui/material";
+import { useState, useEffect } from "react";
 import DesignServicesOutlinedIcon from "@mui/icons-material/DesignServicesOutlined";
-import MonetizationOnOutlinedIcon from "@mui/icons-material/MonetizationOnOutlined";
-import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import AddIcon from "@mui/icons-material/Add";
-import { useState } from "react";
-import AddItemDialog from "./AddItemDialog";
-
-
-
+import ItemDialog from "./ItemDialog";
+import EditOutlinedIcon from "@mui/icons-material/ModeEditOutlineOutlined";
+import { useParams } from "react-router-dom";
+import { getBusinessItems } from "../../../services/ItemsService";
 
 export default function ServicesPage() {
-  const services: any[] = []; // later from API
-  const [open, setOpen] = useState(false);
+  const { businessId } = useParams();
+
+  const [dialogOpen, setDialogOpen] = useState(false);
+const [dialogMode, setDialogMode] = useState<"add" | "edit">("add");
+const [selectedItem, setSelectedItem] = useState<any | null>(null);
+  const [services, setServices] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // ===== fetch services =====
+  const fetchServices = async () => {
+    if (!businessId) return;
+
+    try {
+      setIsLoading(true);
+
+      const response = await getBusinessItems(businessId);
+      setServices(response.items || []);
+    } catch (err) {
+      console.error("Failed to load services", err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchServices();
+  }, [businessId]);
 
   return (
     <Box>
       {/* ===== Header ===== */}
-      <Box
-        display="flex"
-        justifyContent="space-between"
-        alignItems="center"
-        mb={3}
-      >
+      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
         <Box>
           <Typography fontSize={22} fontWeight={600}>
             Services
           </Typography>
+
           <Typography fontSize={14} color="text.secondary">
             Manage your services
           </Typography>
@@ -43,124 +62,53 @@ export default function ServicesPage() {
         <Button
           variant="contained"
           startIcon={<AddIcon />}
-          sx={{
-            bgcolor: "#000",
-            px: 3,
-            borderRadius: 2,
-            "&:hover": { bgcolor: "#111" },
-          }}
-         onClick={() => setOpen(true)}
+          sx={{ bgcolor: "#000", px: 3, borderRadius: 2 }}
+          onClick={() => {
+  setDialogMode("add");
+  setSelectedItem(null);
+  setDialogOpen(true);
+}}
         >
           Add Service
         </Button>
-        <AddItemDialog
-        open={open}
-        onClose={() => setOpen(false)}
-      />
+
+        <ItemDialog
+  open={dialogOpen}
+  mode={dialogMode}
+  item={selectedItem || undefined}
+  onClose={() => {
+    setDialogOpen(false);
+    setSelectedItem(null);
+    fetchServices(); // refresh after add/edit/delete
+  }}
+/>
       </Box>
 
-      {/* ===== Search ===== */}
-      <Box display="flex" gap={2} mb={3}>
-        <TextField
-          fullWidth
-          placeholder="Search services..."
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchOutlinedIcon fontSize="small" />
-              </InputAdornment>
-            ),
-          }}
-          sx={{
-            bgcolor: "#fff",
-            borderRadius: 2,
-          }}
-        />
-      </Box>
-
-      {/* ===== Stats Cards ===== */}
+      {/* ===== Stats ===== */}
       <Box display="flex" gap={2} mb={4}>
-        <Card
-          sx={{
-            flex: 1,
-            borderRadius: 3,
-            boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
-          }}
-        >
-          <CardContent
-            sx={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <Box>
-              <Typography fontSize={13} color="text.secondary">
-                Total Services
-              </Typography>
-              <Typography fontSize={26} fontWeight={600}>
-                0
-              </Typography>
-            </Box>
+        <Card sx={{ flex: 1, borderRadius: 3 }}>
+          <CardContent>
+            <Typography fontSize={13} color="text.secondary">
+              Total Services
+            </Typography>
 
-            <Box
-              sx={{
-                width: 42,
-                height: 42,
-                borderRadius: 2,
-                bgcolor: "#f1f5f9",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <DesignServicesOutlinedIcon />
-            </Box>
-          </CardContent>
-        </Card>
-
-        <Card
-          sx={{
-            flex: 1,
-            borderRadius: 3,
-            boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
-          }}
-        >
-          <CardContent
-            sx={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <Box>
-              <Typography fontSize={13} color="text.secondary">
-                Total Revenue
-              </Typography>
-              <Typography fontSize={26} fontWeight={600}>
-                0
-              </Typography>
-            </Box>
-
-            <Box
-              sx={{
-                width: 42,
-                height: 42,
-                borderRadius: 2,
-                bgcolor: "#eef2ff",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <MonetizationOnOutlinedIcon color="primary" />
-            </Box>
+            <Typography fontSize={26} fontWeight={600}>
+              {services.length}
+            </Typography>
           </CardContent>
         </Card>
       </Box>
 
-      {/* ===== Empty State ===== */}
-      {services.length === 0 && (
+      {/* ===== Services Grid ===== */}
+      {isLoading ? (
+        <Grid container spacing={3}>
+          {[1, 2, 3].map((i) => (
+            <Grid key={i} size={{ xs: 12, sm: 6, md: 4 }}>
+              <Skeleton variant="rectangular" height={240} />
+            </Grid>
+          ))}
+        </Grid>
+      ) : services.length === 0 ? (
         <Box
           p={6}
           textAlign="center"
@@ -168,35 +116,99 @@ export default function ServicesPage() {
           borderRadius={3}
           bgcolor="#fff"
         >
-          <DesignServicesOutlinedIcon
-            sx={{ fontSize: 48, color: "#cbd5e1", mb: 1 }}
-          />
+          <DesignServicesOutlinedIcon sx={{ fontSize: 48, color: "#cbd5e1" }} />
 
-          <Typography fontWeight={600} mb={0.5}>
-            No services found
-          </Typography>
-
-          <Typography fontSize={14} color="text.secondary" mb={2}>
-            Add your services so customers can book them
-          </Typography>
-
-          <Button
-            variant="contained"
-            sx={{
-              bgcolor: "#000",
-              borderRadius: 2,
-              px: 3,
-              "&:hover": { bgcolor: "#111" },
-            }}
-            onClick={() => setOpen(true)}
-          >
-            Add Service
-          </Button>
-          <AddItemDialog
-        open={open}
-        onClose={() => setOpen(false)}
-      />
+          <Typography fontWeight={600}>No services found</Typography>
         </Box>
+      ) : (
+        <Grid container spacing={3}>
+          {services.map((service) => (
+          <Grid key={service._id} size={{ xs: 12, sm: 6, md: 4 }}>
+  <Card
+    onClick={() => {
+      setDialogMode("edit");
+      setSelectedItem(service);
+      setDialogOpen(true);
+    }}
+    sx={{
+      borderRadius: 3,
+      position: "relative",
+      overflow: "hidden",
+      cursor: "pointer",
+      transition: "all 0.3s ease",
+      "&:hover": {
+        transform: "translateY(-4px)",
+        boxShadow: "0 12px 30px rgba(0,0,0,0.08)",
+      },
+      "&:hover .overlay": {
+        opacity: 1,
+      },
+    }}
+  >
+    {/* 🔥 Overlay */}
+    <Box
+      className="overlay"
+      sx={{
+        position: "absolute",
+        inset: 0,
+        bgcolor: "rgba(0,0,0,0.45)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        opacity: 0,
+        transition: "opacity 0.3s ease",
+        zIndex: 2,
+      }}
+    >
+      <Box
+  sx={{
+    width: 60,
+    height: 60,
+    borderRadius: "50%",
+    bgcolor: "#fff",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
+  }}
+>
+  <EditOutlinedIcon sx={{ fontSize: 30, color: "#000" }} />
+</Box>
+    </Box>
+
+    <CardContent sx={{ position: "relative", zIndex: 1 }}>
+      <Box
+        sx={{
+          height: 160,
+          bgcolor: "#f1f5f9",
+          borderRadius: 2,
+          mb: 2,
+        }}
+      />
+
+      <Typography fontWeight={600}>
+        {service.name}
+      </Typography>
+
+      <Typography color="text.secondary" fontSize={14}>
+        {service.description}
+      </Typography>
+
+      <Typography fontWeight={600} mt={1}>
+        {service.price} EGP
+      </Typography>
+
+      <Chip
+        label={service.isAvailable ? "Available" : "Unavailable"}
+        color={service.isAvailable ? "success" : "default"}
+        size="small"
+        sx={{ mt: 1 }}
+      />
+    </CardContent>
+  </Card>
+</Grid>
+          ))}
+        </Grid>
       )}
     </Box>
   );

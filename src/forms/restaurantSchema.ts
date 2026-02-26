@@ -2,11 +2,13 @@ import { FormField } from "./types";
 
 export const restaurantSchema: FormField[] = [
   {
-    name: "photo",
+    name: "images",
     label: "Item Image",
     type: "image",
     required: true,
     grid: 4,
+    isAttribute: false,
+    mapTo: "images",
   },
   {
     name: "name",
@@ -18,25 +20,26 @@ export const restaurantSchema: FormField[] = [
 
   // 🔹 STATIC LIST
   {
-    name: "menuType",
+    name: "menuCategory",
     label: "Menu Type",
     type: "select",
     required: true,
     grid: 6,
-    options: [
-      { label: "Burgers", value: "burgers" },
-      { label: "Sandwiches", value: "sandwiches" },
-      { label: "Fried Chicken", value: "fried_chicken" },
-      { label: "Meals", value: "meals" },
-      { label: "Pizza", value: "pizza" },
-      { label: "Shawarma", value: "shawarma" },
-      { label: "Grills", value: "grills" },
-      { label: "Pasta", value: "pasta" },
-      { label: "Sides & Appetizers", value: "sides" },
-      { label: "Salads", value: "salads" },
-      { label: "Desserts", value: "desserts" },
-      { label: "Drinks", value: "drinks" },
-    ],
+   options: [
+  { label: "Burgers", value: "Burgers" },
+  { label: "Sandwiches", value: "Sandwiches" },
+  { label: "Fried Chicken", value: "Fried Chicken" },
+  { label: "Meals", value: "Meals" },
+  { label: "Pizza", value: "Pizza" },
+  { label: "Shawarma", value: "Shawarma" },
+  { label: "Grills", value: "Grills" },
+  { label: "Pasta", value: "Pasta" },
+  { label: "Sides & Appetizers", value: "Sides & Appetizers" },
+  { label: "Salads", value: "Salads" },
+  { label: "Desserts", value: "Desserts" },
+  { label: "Drinks", value: "Drinks" },
+],
+        isAttribute: true,
   },
 
   // 🔹 API (shared category)
@@ -60,27 +63,14 @@ export const restaurantSchema: FormField[] = [
   {
     name: "sizes",
     label: "Available Sizes",
-    type: "multiselect",
+    type: "select",
     grid: 6,
     options: [
-      { label: "Small", value: "small" },
-      { label: "Medium", value: "medium" },
-      { label: "Large", value: "large" },
-    ],
-  },
- 
-
-   {
-    name: "tags",
-    label: "Tags",
-    type: "multiselect",
-    grid: 6,
-    options: [
-      { label: "Spicy", value: "spicy" },
-      { label: "Original", value: "original" },
-      //{ label: "Best Seller", value: "best_seller" },
-     // { label: "Chef Recommendation", value: "chef_choice" },
-    ],
+  { label: "Small", value: "small" },
+  { label: "Medium", value: "medium" },
+  { label: "Large", value: "large" },
+],
+   isAttribute: true,
   },
 
   {
@@ -98,5 +88,19 @@ export const restaurantSchema: FormField[] = [
     type: "switch",
     grid: 6,
     defaultValue: true,
+  },
+
+  {
+    name: "tags",
+    label: "Tags",
+    type: "multiselect",
+    grid: 6,
+    options: [
+      { label: "Spicy", value: "spicy" },
+      { label: "Original", value: "original" },
+      //{ label: "Best Seller", value: "best_seller" },
+     // { label: "Chef Recommendation", value: "chef_choice" },
+    ],
+    isAttribute: true,
   },
 ];

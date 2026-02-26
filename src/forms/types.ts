@@ -6,7 +6,8 @@ export type FieldType =
   | "multiselect"
   | "checkbox"
   | "switch"
-  | "image";
+  | "image"
+   | "tags"; 
 
 export interface FormField {
   name: string;

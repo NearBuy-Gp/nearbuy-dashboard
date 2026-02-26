@@ -4,11 +4,13 @@ export const supermarketSchema: FormField[] = [
   // ---------- BASE FIELDS ----------
 
   {
-    name: "photo",
+    name: "images",
     label: "Product Image",
     type: "image",
     required: true,
     grid: 4,
+    isAttribute: false,
+    mapTo: "images",
   },
   {
     name: "name",
@@ -59,7 +61,15 @@ export const supermarketSchema: FormField[] = [
     label: "Price (EGP)",
     type: "number",
     required: true,
-    grid: 3,
+    grid: 6,
+  },
+
+   {
+    name: "isAvailable",
+    label: "Available",
+    type: "switch",
+    grid: 6,
+    defaultValue: true,
   },
 
   // ---------- ATTRIBUTES ----------
@@ -82,7 +92,7 @@ export const supermarketSchema: FormField[] = [
     name: "stock",
     label: "Stock",
     type: "number",
-    grid: 3,
+    grid: 6,
     isAttribute: true,
   },
 ];

@@ -6,12 +6,14 @@ import {
   Typography,
 } from "@mui/material";
 import { useBusinessOnboarding } from "../../context/BusinessOnboardingContext";
-import { NavLink, useParams } from "react-router-dom";
+import { NavLink, useParams } from "react-router-dom"; 
+import LogoutIcon from "@mui/icons-material/Logout";
+import { useNavigate } from "react-router-dom";
 
 
 export default function Sidebar() {
   const { data } = useBusinessOnboarding();
-
+ const navigate = useNavigate();
 const { businessId } = useParams();
 
   const isProductBusiness =
@@ -30,26 +32,42 @@ const { businessId } = useParams();
       label: "Business Profile",
       path: `/dashboard/${businessId}/profile`,
     },
-  ];
+  ]; 
+
+  const handleLogout = () => {
+  localStorage.removeItem("accesstoken"); 
+  navigate("/");
+};
 
   return (
     <Box
       sx={{
         width: 300,
         height: "100vh",
+        position: "sticky",
+        top: 0,
+
         bgcolor: "#000",
         color: "#fff",
         p: 2,
-        position: "relative",
       }}
     >
-      <Typography variant="h6" mb={3}>
-        NearBuy
-        <Typography variant="caption" display="block">
-          Admin Panel
-        </Typography>
-      </Typography>
+      <Box
+    sx={{
+      borderBottom: "1px solid rgba(255,255,255,0.1)",
+      pb: 2,
+      mt: 2,
+      mb:1,
+    }}
+  >
+    <Typography fontWeight={600}>
+      {data.name || "Your Business"}
+    </Typography>
 
+    <Typography variant="caption" sx={{ opacity: 0.7 }}>
+      {data.category || "Business category"}
+    </Typography>
+  </Box>
       <List>
         {navItems.map((item) => (
           <ListItemButton
@@ -71,23 +89,31 @@ const { businessId } = useParams();
       </List>
 
       <Box
-        sx={{
-          position: "absolute",
-          bottom: 24,
-          left: 16,
-          right: 16,
-          borderTop: "1px solid rgba(255,255,255,0.1)",
-          pt: 2,
-        }}
-      >
-        <Typography fontWeight={600}>
-          {data.name || "Your Business"}
-        </Typography>
+  sx={{
+    position: "absolute",
+    bottom: 24,
+    left: 16,
+    right: 16,
+  }}
+>
+  {/* Business Info */}
+  
 
-        <Typography variant="caption" sx={{ opacity: 0.7 }}>
-          {data.category || "Business category"}
-        </Typography>
-      </Box>
+  {/* Logout Button */}
+  <ListItemButton
+    onClick={handleLogout}
+    sx={{
+      borderRadius: 2,
+      color: "#fff",
+"&:hover": {
+  bgcolor: "rgba(255,255,255,0.1)",
+},
+    }}
+  >
+    <LogoutIcon sx={{ mr: 1 }} />
+    <ListItemText primary="Logout" />
+  </ListItemButton>
+</Box>
     </Box>
   );
 }

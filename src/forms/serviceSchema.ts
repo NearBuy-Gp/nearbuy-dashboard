@@ -2,7 +2,7 @@ import { FormField } from "./types";
 
 export const serviceSchema: FormField[] = [
   {
-    name: "photo",
+    name: "images",
     label: "Photo",
     type: "image",
     grid: 4,

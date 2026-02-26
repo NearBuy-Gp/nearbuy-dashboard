@@ -141,3 +141,48 @@ export type WorkingDay =
   | "friday"
   | "saturday"
   | "sunday";
+
+
+  export enum FacilityType {
+  // store
+  HOME_DELIVERY = "home_delivery",
+  IN_STORE_PICKUP = "in_store_pickup",
+  ONLINE_ORDERING = "online_ordering",
+  WARRANTY = "warranty",
+  AFTER_SALES = "after_sales_support",
+  PARKING = "parking_available",
+  WHEELCHAIR = "wheelchair_access",
+  CARD_PAYMENT = "card_payments",
+
+  // restaurant
+  DINE_IN = "dine_in",
+  TAKEAWAY = "takeaway",
+  DELIVERY = "delivery",
+  OUTDOOR = "outdoor_seating",
+  FAMILY = "family_friendly",
+  KIDS_MENU = "kids_menu",
+  WIFI = "wifi_available",
+  SMOKING = "smoking_area",
+
+  // clinic
+  APPOINTMENT = "appointment_required",
+  INSURANCE = "insurance_accepted",
+  LAB = "lab_services",
+  EMERGENCY = "emergency_cases",
+
+  // gym
+  TRAINER = "personal_trainer",
+  CLASSES = "group_classes",
+  WOMEN_HOURS = "women_only_hours",
+  LOCKER = "locker",
+  SHOWERS = "showers",
+  NUTRITION = "nutrition_guidance",
+  AC = "air_conditioned",
+
+  // service
+  ONSITE = "onsite_service",
+  HOME_SERVICE = "home_service",
+  BOOKING = "online_booking",
+  EMERGENCY_SERVICE = "emergency_service",
+}
+

@@ -2,7 +2,7 @@ import { FormField } from "../types";
 
 export const pharmacySchema: FormField[] = [
   {
-    name: "photo",
+    name: "images",
     label: "Product Image",
     type: "image",
     required: true,
@@ -17,7 +17,7 @@ export const pharmacySchema: FormField[] = [
   },
 
   //  STATIC LIST
-  {
+  /*{
     name: "type",
     label: "Product Type",
     type: "select",
@@ -33,7 +33,7 @@ export const pharmacySchema: FormField[] = [
       { label: "Health Care Devices", value: "devices" },
       { label: "Pet Supplies", value: "pet_supplies" },
     ],
-  },
+  },*/
 
   //  API
   {
@@ -48,6 +48,7 @@ export const pharmacySchema: FormField[] = [
     name: "brand",
     label: "Brand",
     type: "text",
+    isAttribute: true,
     grid: 6,
   },
   {
@@ -59,7 +60,8 @@ export const pharmacySchema: FormField[] = [
   {
     name: "activeIngredients",
     label: "Active Ingredients",
-    type: "text",
+    type: "tags",
+    isAttribute: true,
     grid: 6,
   },
   {
@@ -73,11 +75,13 @@ export const pharmacySchema: FormField[] = [
       { label: "Drops", value: "drops" },
       { label: "Ointment", value: "ointment" },
     ],
+    isAttribute: true,
   },
   {
     name: "packageSize",
     label: "Package Size",
     type: "text",
+    isAttribute: true,
     grid: 6,
   },
   {
@@ -92,6 +96,7 @@ export const pharmacySchema: FormField[] = [
     label: "Stock",
     type: "number",
     required: true,
+    isAttribute: true,
     grid: 3,
   },
 ];

@@ -3,7 +3,7 @@ import { FormField } from "../types";
 
 export const gymClassSchema: FormField[] = [
   {
-    name: "photo",
+    name: "images",
     label: "Photo",
     type: "image",
     required: true,
@@ -31,6 +31,7 @@ export const gymClassSchema: FormField[] = [
     type: "text",
     required: true,
     grid: 6,
+    isAttribute: true,
   },
   {
     name: "description",
@@ -44,6 +45,7 @@ export const gymClassSchema: FormField[] = [
     type: "text",
     placeholder: "e.g. Mon/Wed 6pm",
     grid: 6,
+    isAttribute: true,
   },
   {
     name: "duration",
@@ -51,12 +53,14 @@ export const gymClassSchema: FormField[] = [
     type: "text",
     placeholder: "e.g. 45 minutes",
     grid: 6,
+    isAttribute: true,
   },
   {
     name: "capacity",
     label: "Max Capacity",
     type: "number",
     grid: 6,
+    isAttribute: true,
   },
   {
     name: "intensityLevel",
@@ -68,9 +72,10 @@ export const gymClassSchema: FormField[] = [
       { label: "Medium", value: "medium" },
       { label: "High", value: "high" },
     ],
+    isAttribute: true,
   },
   {
-    name: "pricePerMonth",
+    name: "price",
     label: "Price per Month (EGP)",
     type: "number",
     required: true,

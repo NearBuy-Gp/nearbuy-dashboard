@@ -53,11 +53,6 @@ interface SocialItem {
   url: string;
 }
 
-type Category = {
-  id: string;
-  name: string;
-};
-
 /* ========= ICON MAP ========= */
 
 const ICONS: Record<SocialPlatform, React.ReactNode> = {
@@ -580,9 +575,17 @@ export default function Step1BusinessInfo() {
                       }))
                     }
                     sx={{
-                      borderRadius: "10px",
-                      bgcolor: "#F5F5F5",
-                    }}
+        borderRadius: "10px",
+        bgcolor: "#fff",          
+        color: "#000",            
+        border: "1px solid #000", 
+        "& .MuiChip-deleteIcon": {
+          color: "#000",          
+        },
+        "&:hover": {
+          bgcolor: "#f5f5f5",     
+        },
+      }}
                   />
                 ))}
               </Box>

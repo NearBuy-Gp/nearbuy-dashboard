@@ -25,6 +25,7 @@ export interface SocialLinks {
 export interface BusinessOnboardingData {
   
    id?: string;
+   _id?: string;
   /* ===== STEP 1 ===== */
   name: string;
   description: string;

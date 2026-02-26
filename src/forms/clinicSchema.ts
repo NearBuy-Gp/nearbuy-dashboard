@@ -2,7 +2,7 @@ import { FormField } from "./types";
 
 export const clinicSchema: FormField[] = [
   {
-    name: "photo",
+    name: "images",
     label: "Service Photo",
     type: "image",
     required: true,
@@ -30,6 +30,7 @@ export const clinicSchema: FormField[] = [
     required: true,
     placeholder: "Dr. Ahmed Ibrahim",
     grid: 6,
+    isAttribute: true,
   },
   {
     name: "doctorSpecialization",
@@ -37,6 +38,8 @@ export const clinicSchema: FormField[] = [
     type: "text",
     placeholder: "e.g. Dental Specialist",
     grid: 6,
+    isAttribute: true,
+
   },
   {
     name: "description",
@@ -59,5 +62,6 @@ export const clinicSchema: FormField[] = [
     type: "text",
     placeholder: "15 mins",
     grid: 6,
+    isAttribute: true,
   },
 ];
