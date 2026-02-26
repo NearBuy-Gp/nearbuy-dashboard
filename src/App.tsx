@@ -1,14 +1,18 @@
-import React from 'react';
-import Button from '@mui/material/Button';        
-import AlarmIcon from '@mui/icons-material/Alarm';
+import { ErrorProvider } from "./context/ErrorContext";
+import GlobalInterceptorHandler from "./config/GlobalInterceptorHandler";
+import { CssBaseline } from "@mui/material";
+import AppRoutes from "./routes/AppRoutes";
+import { BusinessOnboardingProvider } from "../src/context/BusinessOnboardingContext";
 
 function App() {
   return (
-    <div style={{ padding: '20px' }}>
-      <Button variant="contained" color="primary" startIcon={<AlarmIcon />}>
-        Hello MUI
-      </Button>
-    </div>
+    <ErrorProvider>
+      <GlobalInterceptorHandler />
+      <CssBaseline />
+      <BusinessOnboardingProvider>
+        <AppRoutes />
+      </BusinessOnboardingProvider>
+    </ErrorProvider>
   );
 }
 
