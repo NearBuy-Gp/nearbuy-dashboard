@@ -39,6 +39,7 @@ import {
 import { useBusinessOnboarding } from "../../context/BusinessOnboardingContext";
 import { TARGET_AUDIENCE_OPTIONS } from "../../config/targetAduienceCatalog";
 import { autoGenerationService } from "../../services/autoGenerationService";
+import{uploadBusinessImage} from "../../services/uploadBusinessService"
 /* ========= TYPES ========= */
 
 type CatalogItem = {
@@ -71,7 +72,7 @@ export default function Step1BusinessInfo() {
 
   // Logo
   const fileRef = useRef<HTMLInputElement | null>(null);
-  const logo = data.images[0] ?? null;
+ const logo = data.images?.[0] ?? null;
 
   // Target audience
   const [customAudience, setCustomAudience] = useState("");
@@ -81,14 +82,14 @@ export default function Step1BusinessInfo() {
 
   // Description & tags
   const hasValidMainItems =
-    data.mainItems.length > 0 &&
-    (!data.mainItems.includes(MainItem.OTHERS) ||
-      data.mainItemsOthers.length > 0);
+  (data.mainItems?.length ?? 0) > 0 &&
+  (!data.mainItems?.includes(MainItem.OTHERS) ||
+    (data.mainItemsOthers?.length ?? 0) > 0);
 
-  const hasValidTargetAudience =
-    data.targetAudience.length > 0 &&
-    (!data.targetAudience.includes(TargetAudience.OTHERS) ||
-      data.targetAudienceOther.length > 0);
+const hasValidTargetAudience =
+  (data.targetAudience?.length ?? 0) > 0 &&
+  (!data.targetAudience?.includes(TargetAudience.OTHERS) ||
+    (data.targetAudienceOther?.length ?? 0) > 0);
 
   const canGenerate =
     !!data.name &&
@@ -238,17 +239,17 @@ export default function Step1BusinessInfo() {
                   overflow: "hidden",
                 }}
               >
-                {logo ? (
-                  <img
-                    src={URL.createObjectURL(logo)}
-                    alt="logo"
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                    }}
-                  />
-                ) : (
+{logo ? (
+  <img
+    src={logo}
+    alt="logo"
+    style={{
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+    }}
+  />
+) : (
                   <Box textAlign="center">
                     <ImageIcon sx={{ color: "#9CA3AF", mb: 0.5 }} />
                     <Typography fontSize={12} color="text.secondary">
@@ -285,15 +286,21 @@ export default function Step1BusinessInfo() {
                 type="file"
                 accept="image/*"
                 ref={fileRef}
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (!file) return;
+                onChange={async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
 
-                  setData((prev) => ({
-                    ...prev,
-                    images: [file],
-                  }));
-                }}
+  try {
+    const res = await uploadBusinessImage(file);
+
+    setData((prev) => ({
+      ...prev,
+      images: [res.url], 
+    }));
+  } catch (err) {
+    console.error("Upload failed", err);
+  }
+}}
               />
             </Box>
           </Grid>

@@ -68,6 +68,7 @@ const Login: React.FC<LoginProps> = ({ switchToSignup }) => {
       const response = await login({ email, password });
 
       localStorage.setItem("token", response.accessToken);
+      console.log(response.accessToken)
       const businessId = response.userPayload.businessId;
       //console.log("businessId", businessId);
 

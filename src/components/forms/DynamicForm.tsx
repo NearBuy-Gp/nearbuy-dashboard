@@ -6,9 +6,10 @@ import FormFieldRenderer from "./FormFieldRenderer";
 interface Props {
   schema: FormField[];
   onSubmit: (data: any) => void;
-  initialValues?: Record<string, any>; // edit
+  initialValues?: Record<string, any>;
   submitLabel?: string;
-  extraActions?: React.ReactNode; 
+  extraActions?: React.ReactNode;
+  hideSubmit?: boolean;
 }
 
 /* ===========================
@@ -53,6 +54,7 @@ export default function DynamicForm({
   initialValues,
   submitLabel,
    extraActions,
+   hideSubmit,
 }: Props) {
   /* ===========================
      Memo base values from schema
@@ -86,12 +88,19 @@ export default function DynamicForm({
      Handlers
   =========================== */
 
-  const handleChange = (name: string, value: any) => {
-    setFormData((prev) => ({
+const handleChange = (name: string, value: any) => {
+  setFormData((prev) => {
+    const updated = {
       ...prev,
       [name]: value,
-    }));
-  };
+    };
+
+    // 🔥 دي أهم حاجة
+    onSubmit?.(updated);
+
+    return updated;
+  });
+};
 
   /* ===========================
      Render
@@ -147,7 +156,7 @@ export default function DynamicForm({
           );
         })}
       </Grid>
-
+{!hideSubmit && (
   <Box
   mt={3}
   display="flex"
@@ -176,6 +185,7 @@ export default function DynamicForm({
     {submitLabel || "SAVE"}
   </Button>
 </Box>
+)}
     </form>
   );
 }
