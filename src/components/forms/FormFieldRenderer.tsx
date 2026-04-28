@@ -10,6 +10,7 @@ import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
 import { FormField } from "../../forms/types";
 import MultiSelectChips from "./MultiSelectChips";
 import TagsInput from "./TagsInput";
+import {uploadItemImage} from "../../services/uploadItemService"
 
 interface Props {
   field: FormField;
@@ -119,39 +120,57 @@ export default function FormFieldRenderer({
         />
       );
 
-   case "image":
-  return (
-    <Box
-      sx={{
-        border: "1px dashed #D0D5DD",
-        borderRadius: 2,
-        height: 120,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        cursor: "pointer",
-        "&:hover": {
-          backgroundColor: "#FAFAFA",
-        },
-      }}
-      onClick={() => document.getElementById(field.name)?.click()}
-    >
-      <CloudUploadOutlinedIcon sx={{ mb: 1, color: "#667085" }} />
+ case "image":
+  const imageUrl = value?.[0]; // لأنك مخزنة images: string[]
 
-      <Typography variant="body2" color="text.secondary">
-        {field.label}
-      </Typography>
+  return (
+    <Box>
+      <Box
+        sx={{
+          border: "1px dashed #D0D5DD",
+          borderRadius: 2,
+          height: 120,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          cursor: "pointer",
+          overflow: "hidden",
+          position: "relative",
+        }}
+        onClick={() => document.getElementById(field.name)?.click()}
+      >
+        {imageUrl ? (
+          <img
+            src={imageUrl}
+            alt="item"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+            }}
+          />
+        ) : (
+          <>
+            <CloudUploadOutlinedIcon sx={{ mb: 1, color: "#667085" }} />
+            <Typography variant="body2" color="text.secondary">
+              {field.label}
+            </Typography>
+          </>
+        )}
+      </Box>
 
       <input
         id={field.name}
         type="file"
         hidden
-        onChange={(e) =>
-          onChange?.(
-            e.target.files ? Array.from(e.target.files) : []
-          )
-        }
+        accept="image/*"
+        onChange={async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+
+          const res = await uploadItemImage(file);
+          onChange?.([res.url]);
+        }}
       />
     </Box>
   );

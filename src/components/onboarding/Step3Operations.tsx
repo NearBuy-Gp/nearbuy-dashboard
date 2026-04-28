@@ -155,9 +155,16 @@ const facilitiesList = FACILITIES_CATALOG[category]?.facilities || [];
   checked={!!enabled}
   onChange={() => toggleDay(day)}
   sx={{
-    '& .Mui-checked': {
-      '& .MuiSwitch-thumb': { backgroundColor: 'black' },
-      '& + .MuiSwitch-track': { backgroundColor: '#888' }, 
+    "& .MuiSwitch-switchBase.Mui-checked": {
+      color: "#000", // circle when ON
+    },
+    "& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track": {
+      backgroundColor: "#ccc", //track  ON
+      opacity: 1,
+    },
+    "& .MuiSwitch-track": {
+      backgroundColor: "#ccc", //  OFF
+      opacity: 1,
     },
   }}
 />

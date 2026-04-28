@@ -13,6 +13,7 @@ import PhotoCamera from "@mui/icons-material/PhotoCamera";
 import { BusinessType, BusinessCategory } from "../../../../types/business";
 import { BUSINESS_CATALOG } from "../../../../config/businessCatalog"; 
 import { useState } from "react";
+import {uploadBusinessImage} from "../../../../services/uploadBusinessService"
 
 interface Props {
   formData: any;
@@ -50,18 +51,25 @@ export default function GeneralTab({ formData, setFormData }: Props) {
     }));
   };
 
-  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.files?.[0]) return;
+ const handleLogoUpload = async (
+  e: React.ChangeEvent<HTMLInputElement>
+) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
 
-    const file = e.target.files[0];
+  try {
+    const res = await uploadBusinessImage(file);
 
     setFormData((prev: any) => ({
       ...prev,
-      images: [file],
+      images: [res.url], 
     }));
 
-    setLogoPreview(URL.createObjectURL(file));
-  };
+    setLogoPreview(res.url); 
+  } catch (err) {
+    console.error("Logo upload failed", err);
+  }
+};
 
   /* ---------- OPTIONS ---------- */
 
@@ -99,14 +107,18 @@ export default function GeneralTab({ formData, setFormData }: Props) {
         </Typography>
 
         <Avatar
-          src={logoPreview || ""}
-          sx={{
-            width: 140,
-            height: 140,
-            mx: "auto",
-            mb: 3,
-          }}
-        />
+  src={
+    logoPreview ||
+    formData.images?.[0] ||
+    ""
+  }
+  sx={{
+    width: 140,
+    height: 140,
+    mx: "auto",
+    mb: 3,
+  }}
+/>
 
         <input
           hidden
@@ -128,7 +140,7 @@ export default function GeneralTab({ formData, setFormData }: Props) {
               color: "white",
             }}
           >
-            Upload Logo
+            Change Logo
           </Button>
         </label>
       </Card>

@@ -41,7 +41,7 @@ export interface BusinessOnboardingData {
   mainItemsOthers: string[];
   targetAudience: TargetAudience[];
   targetAudienceOther: string[];
-  images: File[]; // logo only for now (array)
+  images: string[]; // logo only for now (array)
 
   /* ===== STEP 2 ===== */
   address: string;
@@ -75,7 +75,8 @@ const initialData: BusinessOnboardingData = {
   mainItemsOthers: [],
   targetAudience: [] as TargetAudience[],
   targetAudienceOther: [],
-  images: [],
+  images: [] as string[],
+
 
   // Step 2
   address: "",

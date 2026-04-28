@@ -43,13 +43,14 @@ export default function StoreProfilePage() {
 
       address: formData.address,
 
-      location: formData.location?.coordinates
+      /*location: formData.location?.coordinates
         ? { coordinates: formData.location.coordinates }
-        : undefined,
+        : undefined,*/
+
 
       workingHours: formData.workingHours || [],
       mainItems: formData.mainItems || [],
-      facilities: formData.facilities || [],
+       facilities: formData.facilities || [],
       targetAudience: formData.targetAudience || [],
       images: formData.images || [],
 
@@ -65,6 +66,7 @@ export default function StoreProfilePage() {
     };
 
     // ✅ remove undefined keys
+
     payload = Object.fromEntries(
       Object.entries(payload).filter(([_, v]) => v !== undefined)
     );
@@ -74,8 +76,10 @@ export default function StoreProfilePage() {
     await updateBusiness(businessId, payload);
 
     setData(formData);
-  } catch (err) {
+  } catch (err: any) {
     console.error(err);
+    console.log(err.response?.data);
+
   } finally {
     setLoading(false);
   }
@@ -137,7 +141,6 @@ export default function StoreProfilePage() {
   }}
 >
   <Tab label="General" />
-  <Tab label="Location" />
   <Tab label="Operational" />
 </Tabs>
 
@@ -145,10 +148,8 @@ export default function StoreProfilePage() {
         {tab === 0 && (
           <GeneralTab formData={formData} setFormData={setFormData} />
         )}
+
         {tab === 1 && (
-          <LocationTab formData={formData} setFormData={setFormData} />
-        )}
-        {tab === 2 && (
           <OperationalTab formData={formData} setFormData={setFormData} />
         )}
       </Box>
