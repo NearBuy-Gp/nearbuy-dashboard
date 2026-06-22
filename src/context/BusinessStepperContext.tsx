@@ -1,7 +1,7 @@
 // BusinessStepperContext.tsx
 import React, { createContext, useContext, useState } from "react";
 
-export type StepKey = 1 | 2 | 3 | 4;
+export type StepKey = 1 | 2 | 3 ;
 
 interface StepperContextType {
   activeStep: StepKey;
@@ -24,7 +24,11 @@ export const BusinessStepperProvider = ({
     if (!completedSteps.includes(step)) {
       setCompletedSteps((prev) => [...prev, step]);
     }
-    if (step < 4) setActiveStep((step + 1) as StepKey);
+    const LAST_STEP = 3;
+
+     if (step < LAST_STEP) {
+      setActiveStep((step + 1) as StepKey);
+      }
   };
 
   const goToStep = (step: StepKey) => {

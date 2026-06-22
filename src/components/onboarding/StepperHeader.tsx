@@ -3,7 +3,6 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import StoreIcon from "@mui/icons-material/Store";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import { useBusinessStepper } from "../../context/BusinessStepperContext";
 
 const steps = [
@@ -24,12 +23,6 @@ const steps = [
     title: "Operations",
     subtitle: "Hours & facilities",
     icon: <AccessTimeIcon />,
-  },
-  {
-    id: 4,
-    title: "AR Placement",
-    subtitle: "Virtual pin",
-    icon: <CameraAltIcon />,
   },
 ];
 
@@ -64,7 +57,7 @@ export default function StepperHeader() {
       />
 
       {/* ====== Steps ====== */}
-      <Box display="grid" gridTemplateColumns="repeat(4,1fr)" gap={2}>
+      <Box display="grid" gridTemplateColumns={`repeat(${steps.length}, 1fr)`} gap={2}>
         {steps.map((step) => {
           const isCompleted = completedSteps.includes(step.id as any);
           const isActive = activeStep === step.id;
