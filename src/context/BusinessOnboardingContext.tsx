@@ -42,6 +42,7 @@ export interface BusinessOnboardingData {
   targetAudience: TargetAudience[];
   targetAudienceOther: string[];
   images: string[]; // logo only for now (array)
+  //rate?: number;
 
   /* ===== STEP 2 ===== */
   address: string;
@@ -76,6 +77,9 @@ const initialData: BusinessOnboardingData = {
   targetAudience: [] as TargetAudience[],
   targetAudienceOther: [],
   images: [] as string[],
+  //rate: 0,
+
+
 
 
   // Step 2
@@ -96,6 +100,8 @@ interface BusinessOnboardingContextValue {
   setData: React.Dispatch<React.SetStateAction<BusinessOnboardingData>>;
   resetData: () => void;
   setBusinessId: (id: string) => void;
+  rate: number;        
+  setRate: (rate: number) => void; 
 }
 
 const BusinessOnboardingContext =
@@ -109,6 +115,7 @@ export const BusinessOnboardingProvider = ({
   children: React.ReactNode;
 }) => {
   const [data, setData] = useState<BusinessOnboardingData>(initialData);
+  const [rate, setRate] = useState<number>(0); 
 
   const resetData = () => {
     setData(initialData);
@@ -128,6 +135,8 @@ export const BusinessOnboardingProvider = ({
         setData,
         resetData,
         setBusinessId, 
+        rate,    
+        setRate, 
       }}
     >
       {children}
