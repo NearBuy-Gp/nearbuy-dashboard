@@ -7,11 +7,12 @@ import { getOwnerBusiness } from "../../services/businessService";
 
 export default function DashboardLayout() {
   const { businessId } = useParams();
-  const { setData, setBusinessId } = useBusinessOnboarding();
+  const { setData, setBusinessId ,setRate } = useBusinessOnboarding();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  const fetchedRef = useRef(false); // 👈 يمنع اللوب
+  const fetchedRef = useRef(false); // 
+
 
   useEffect(() => {
     if (!businessId || fetchedRef.current) return;
@@ -23,6 +24,7 @@ export default function DashboardLayout() {
     getOwnerBusiness(businessId)
       .then((res) => {
         setData(res);
+        setRate(res.rate ?? 0);
       })
       .catch((err) => {
         console.error("Failed to load business", err);

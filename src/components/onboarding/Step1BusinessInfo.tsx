@@ -26,13 +26,12 @@ import FacebookIcon from "@mui/icons-material/Facebook";
 import TwitterIcon from "@mui/icons-material/Twitter";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useBusinessStepper } from "../../context/BusinessStepperContext";
 import { BUSINESS_CATALOG } from "../../config/businessCatalog";
 import { MAIN_ITEMS_CATALOG } from "../../config/mainItemsCatalog";
 import {
   BusinessCategory,
-  BusinessType,
   MainItem,
   TargetAudience,
 } from "../../types/business";
